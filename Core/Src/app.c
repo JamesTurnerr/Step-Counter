@@ -5,14 +5,29 @@
  *      Author: jnt38
  */
 #include "gpio.h"
+#include "rgb.h"
+#include "buttons.h"
 
 app_main()
 {
+	rgb_colour_on(RGB_GREEN);
+	buttons_init();
 	while(1)
 	{
-		//HAL_Delay(200);
+		buttons_update();
+		enum butNames start = UP;
+
+		for (int i = 0; i < NUM_BUTTONS; i++)
+		{
+			if (buttons_checkButton(start + i) == PUSHED)
+			{
+				rgb_led_toggle(i);
+			}
+
+		}
+		HAL_Delay(15);
 		//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-		if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))//1
+		/*if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))//1
 		{
 			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
@@ -72,6 +87,6 @@ app_main()
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}
+		}*/
 	}
 }
