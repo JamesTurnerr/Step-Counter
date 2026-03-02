@@ -5,14 +5,16 @@
  *      Author: jnt38
  */
 #include "gpio.h"
+#include "rgb.h"
 
 app_main()
 {
+	rgb_colour_on(RGB_GREEN);
 	while(1)
 	{
 		//HAL_Delay(200);
 		//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-		if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))//1
+		/*if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))//1
 		{
 			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_RESET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
@@ -72,6 +74,18 @@ app_main()
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
 			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}
+		}*/
+	}
+}
+
+
+void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
+{
+	static int count = 0;
+	if (GPIO_Pin & GPIO_PIN_10)
+	{
+		count++;
+		rgb_led_toggle(RGB_RIGHT);
+		//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
 	}
 }
