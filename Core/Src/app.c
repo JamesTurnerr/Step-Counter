@@ -7,86 +7,73 @@
 #include "gpio.h"
 #include "rgb.h"
 #include "buttons.h"
+#include "adc.h"
+
+static uint16_t raw_adc[2];
+
+#define TICK_FREQUENCY_HZ 1000
+#define HZ_TO_TICKS(FREQUENCY_HZ) (TICK_FREQUENCY_HZ/FREQUENCY_HZ)
+
+#define TASK_ONE_FREQUENCY_HZ 2
+#define TASK_TWO_FREQUENCY_HZ 67
+
+#define TASK_ONE_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_ONE_FREQUENCY_HZ)
+#define TASK_TWO_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_TWO_FREQUENCY_HZ)
+
+static uint32_t taskOneNextRun = 0;
+static uint32_t taskTwoNextRun = 0;
+
+void task_one_execute(void);
+void task_two_execute(void);
+
+
 
 app_main()
 {
+	taskOneNextRun = HAL_GetTick() + TASK_ONE_PERIOD_TICKS;
+	taskTwoNextRun = HAL_GetTick() + TASK_TWO_PERIOD_TICKS;
+
 	rgb_colour_on(RGB_GREEN);
 	buttons_init();
 	while(1)
 	{
-		buttons_update();
-		enum butNames start = UP;
-
-		for (int i = 0; i < NUM_BUTTONS; i++)
+		uint32_t ticks = HAL_GetTick();
+		if(ticks > taskOneNextRun)
 		{
-			if (buttons_checkButton(start + i) == PUSHED)
-			{
-				rgb_led_toggle(i);
-			}
-
-		}
-		HAL_Delay(15);
-		//HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
-		/*if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11))//1
-		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}
-		else
-		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_RESET);
+			task_one_execute();
+			taskOneNextRun += TASK_ONE_PERIOD_TICKS;
 		}
 
-		if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_1))//2
+		if (ticks > taskTwoNextRun)
 		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_2, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}
-		else
-		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_2, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_RESET);
+			task_two_execute();
+			HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+			taskTwoNextRun += TASK_TWO_PERIOD_TICKS;
 		}
 
-		if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_10))//3
-		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_12, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}
-		else
-		{
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_12, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_RESET);
-		}
-
-		if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13))//4
-		{
-			HAL_GPIO_WritePin(GPIOF, GPIO_PIN_3, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_RESET);
-		}
-		else
-		{
-
-
-			HAL_GPIO_WritePin(GPIOF, GPIO_PIN_3, GPIO_PIN_RESET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_3, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_2, GPIO_PIN_SET);
-			HAL_GPIO_WritePin(GPIOD, GPIO_PIN_4, GPIO_PIN_SET);
-		}*/
 	}
+}
+
+void task_one_execute(void)
+{
+	HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+}
+
+void task_two_execute(void)
+{
+	buttons_update();
+	enum butNames start = UP;
+
+	for (int i = 0; i < NUM_BUTTONS; i++)
+	{
+		if (buttons_checkButton(start + i) == PUSHED)
+		{
+			rgb_led_toggle(i);
+		}
+	}
+}
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
+{
+
 }
