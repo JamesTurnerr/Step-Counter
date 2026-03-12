@@ -23,9 +23,5 @@ void execute_task_buttons(void)
 
 void task_buttons(uint32_t ticks)
 {
-	if (ticks > checkButtonsNextRun)
-	{
-		execute_task_buttons();
-		checkButtonsNextRun += CHECK_BUTTONS_PERIOD_TICKS;
-	}
+
 }

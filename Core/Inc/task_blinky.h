@@ -12,9 +12,9 @@
 #include <stdint.h>
 
 #define TICK_FREQUENCY_HZ 1000
-#define TOGGLE_LED_FREQUENCY_HZ 2
-#define TOGGLE_LED_PERIOD_TICKS (TICK_FREQUENCY_HZ/TOGGLE_LED_FREQUENCY_HZ)
-static uint32_t toggleLedNextRun = 0;
+#define TASK_BLINKY_FREQUENCY_HZ 2
+#define TASK_BLINKY_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BLINKY_FREQUENCY_HZ)
+static uint32_t taskBlinkyNextRun = 0;
 
 void task_blinky(uint32_t ticks);
 void execute_task_blinky(void);

@@ -11,9 +11,9 @@
 #include "buttons.h"
 
 #define TICK_FREQUENCY_HZ 1000
-#define CHECK_BUTTONS_FREQUENCY_HZ 67
-#define CHECK_BUTTONS_PERIOD_TICKS (TICK_FREQUENCY_HZ/CHECK_BUTTONS_FREQUENCY_HZ)
-static uint32_t checkButtonsNextRun = 0;
+#define TASK_BUTTONS_FREQUENCY_HZ 67
+#define TASK_BUTTONS_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BUTTONS_FREQUENCY_HZ)
+static uint32_t taskButtonsNextRun = 0;
 
 void execute_task_buttons(void);
 void task_buttons(uint32_t ticks);
