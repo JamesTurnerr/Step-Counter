@@ -19,9 +19,3 @@ void execute_task_buttons(void)
 		}
 	}
 }
-
-
-void task_buttons(uint32_t ticks)
-{
-
-}

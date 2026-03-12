@@ -11,8 +11,8 @@
 #include "task_buttons.h"
 #include "task_blinky.h"
 #include "task_display.h"
+#include "task_joystick.h"
 
-static uint16_t raw_adc[2];
 
 #define TICK_FREQUENCY_HZ 1000
 #define HZ_TO_TICKS(FREQUENCY_HZ) (TICK_FREQUENCY_HZ/FREQUENCY_HZ)
@@ -45,10 +45,10 @@ int app_main()
 		}
 		if (ticks > taskDisplayNextRun)
 		{
-			task_display();
+			display_joystick_coords();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
 		}
-		HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);//movethis
+
 		//----------------------------------------------------------
 	}
 }

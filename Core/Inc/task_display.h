@@ -11,6 +11,8 @@
 #include "ssd1306.h"
 #include "ssd1306_conf.h"
 #include "ssd1306_fonts.h"
+#include "task_joystick.h"
+#include "usart.h"
 
 #define TICK_FREQUENCY_HZ 1000
 #define TASK_DISPLAY_FREQUENCY_HZ 4
@@ -19,5 +21,6 @@ static uint32_t taskDisplayNextRun = 0;
 
 void display_init(void);
 void task_display(void);
+void display_joystick_coords(void);
 
 #endif /* INC_TASK_DISPLAY_H_ */
