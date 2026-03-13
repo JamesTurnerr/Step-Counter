@@ -17,14 +17,24 @@ void display_joystick_coords(void)
 {
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 12);
-	char buf[20];
-	snprintf(buf, sizeof(buf), "X: %d\r\n", get_joystick_x());
-	HAL_UART_Transmit(&huart2, (uint8_t*)buf, strlen(buf), HAL_MAX_DELAY);
-	ssd1306_WriteString(buf, Font_7x10, White);
+	char buf1[20];
+	char buf2[20];
+	snprintf(buf1, sizeof(buf1), "X%d\r\n", calculate_joystick_x_percent(get_joystick_x()));
+	ssd1306_WriteString(buf1, Font_7x10, White);
 	ssd1306_SetCursor(0, 24);
-	snprintf(buf, sizeof(buf), "Y: %d\r\n", get_joystick_y());
-	HAL_UART_Transmit(&huart2, (uint8_t*)buf, strlen(buf), HAL_MAX_DELAY);
-	ssd1306_WriteString(buf, Font_7x10, White);
+	snprintf(buf2, sizeof(buf2), "Y%d\r\n", calculate_joystick_y_percent(get_joystick_y()));
+	ssd1306_WriteString(buf2, Font_7x10, White);
+
+	if (serial_debugging)
+	{
+		char buffer1[20];
+		char buffer2[20];
+		snprintf(buffer1, sizeof(buffer1), "X: %d\r\n", get_joystick_x());
+		snprintf(buffer2, sizeof(buffer2), "Y: %d\r\n", get_joystick_y());
+		printf(buffer1);
+		printf(buffer2);
+	}
+
 	ssd1306_UpdateScreen();
 }
 
@@ -32,3 +42,14 @@ void task_display(void)
 {
 	ssd1306_UpdateScreen();
 }
+
+void toggle_serial_debugging(void)
+{
+	serial_debugging = !serial_debugging;
+}
+
+//#define JOYSTICK_MIN_X 340
+//#define JOYSTICK_REST_LOW_X 2050
+//#define JOYSTICK_REST_HIGHT_X 2200
+//#define JOYSTICK_MAX_X 3950
+

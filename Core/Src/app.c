@@ -4,14 +4,11 @@
  *  Created on: 23/02/2026
  *      Author: jnt38
  */
-#include "gpio.h"
-#include "rgb.h"
-#include "buttons.h"
-#include "adc.h"
 #include "task_buttons.h"
 #include "task_blinky.h"
 #include "task_display.h"
 #include "task_joystick.h"
+#include "pwm.h"
 
 
 #define TICK_FREQUENCY_HZ 1000
@@ -24,6 +21,7 @@ int app_main()
 	taskButtonsNextRun = HAL_GetTick() + TASK_BUTTONS_PERIOD_TICKS;
 	taskDisplayNextRun = HAL_GetTick() + TASK_DISPLAY_PERIOD_TICKS;
 
+	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 	rgb_colour_on(RGB_GREEN);
 	buttons_init();
 	display_init();

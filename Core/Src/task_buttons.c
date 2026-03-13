@@ -5,6 +5,8 @@
  *      Author: james
  */
 #include "task_buttons.h"
+#include "pwm.h"
+#include "task_display.h"
 
 void execute_task_buttons(void)
 {
@@ -15,7 +17,24 @@ void execute_task_buttons(void)
 	{
 		if (buttons_checkButton(start + i) == PUSHED)
 		{
-			rgb_led_toggle(i);
+			switch(i)
+			{
+			case 0:		//SW1
+				uint8_t duty_cycle = pwm_getDutyCycle(&htim2, TIM_CHANNEL_3);
+				duty_cycle = (duty_cycle + 10) % 110;
+				pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, duty_cycle);
+				break;
+			case 1:		//SW2
+				rgb_led_toggle(3);
+				toggle_serial_debugging();
+				break;
+			case 2:		//SW4
+				rgb_led_toggle(0);
+				break;
+			case 3:		//SW3
+				rgb_led_toggle(1);
+				break;
+			}
 		}
 	}
 }
