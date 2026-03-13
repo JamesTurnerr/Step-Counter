@@ -19,10 +19,10 @@ void display_joystick_coords(void)
 	ssd1306_SetCursor(0, 12);
 	char buf1[20];
 	char buf2[20];
-	snprintf(buf1, sizeof(buf1), "X%d\r\n", calculate_joystick_x_percent(get_joystick_x()));
+	snprintf(buf1, sizeof(buf1), "%d %s\r\n", calculate_joystick_x_percent(get_joystick_x()), get_joystick_x_direction());
 	ssd1306_WriteString(buf1, Font_7x10, White);
 	ssd1306_SetCursor(0, 24);
-	snprintf(buf2, sizeof(buf2), "Y%d\r\n", calculate_joystick_y_percent(get_joystick_y()));
+	snprintf(buf2, sizeof(buf2), "%d %s\r\n", calculate_joystick_y_percent(get_joystick_y()), get_joystick_y_direction());
 	ssd1306_WriteString(buf2, Font_7x10, White);
 
 	if (serial_debugging)
