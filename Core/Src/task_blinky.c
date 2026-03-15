@@ -6,7 +6,6 @@
  */
 
 #include "task_blinky.h"
-#include "gpio.h"
 
 
 void execute_task_blinky(void)

@@ -21,7 +21,7 @@ typedef enum
 } joystick_direction;
 
 #define JOYSTICK_MIN_X 340
-#define JOYSTICK_REST_LOW_X 2050
+#define JOYSTICK_REST_LOW_X 2040
 #define JOYSTICK_REST_HIGH_X 2200
 #define JOYSTICK_MAX_X 3910
 
@@ -30,17 +30,13 @@ typedef enum
 #define JOYSTICK_REST_HIGH_Y 2290
 #define JOYSTICK_MAX_Y 4090
 
-static uint16_t raw_adc[2];
-static joystick_direction joystick_x_dir = JOYSTICK_REST;
-static joystick_direction joystick_y_dir = JOYSTICK_REST;
 
-void update_joystick(void);
 uint16_t get_joystick_x();
 uint16_t get_joystick_y();
 char* get_joystick_x_direction();
 char* get_joystick_y_direction();
-uint16_t calculate_joystick_x_percent(uint16_t joystick_x);
-uint16_t calculate_joystick_y_percent(uint16_t joystick_y);
+uint16_t calculate_joystick_x_percent();
+uint16_t calculate_joystick_y_percent();
 
 
 #endif /* INC_TASK_JOYSTICK_H_ */

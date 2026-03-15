@@ -7,6 +7,12 @@
 
 #include "task_joystick.h"
 
+uint16_t raw_adc[2];
+joystick_direction joystick_x_dir = JOYSTICK_REST;
+joystick_direction joystick_y_dir = JOYSTICK_REST;
+
+void update_joystick(void);
+
 void update_joystick(void)
 {
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
@@ -43,6 +49,8 @@ char* get_joystick_x_direction()
 	case JOYSTICK_REST:
 		return "Rest";
 		break;
+	default:
+		return "Rest";
 	}
 }
 
@@ -65,12 +73,15 @@ char* get_joystick_y_direction()
 	case JOYSTICK_REST:
 		return "Rest";
 		break;
+	default:
+		return "Rest";
 	}
 }
 
-uint16_t calculate_joystick_x_percent(uint16_t joystick_x)
+uint16_t calculate_joystick_x_percent()
 {
-	if (joystick_x >= JOYSTICK_REST_LOW_X && joystick_x <= JOYSTICK_REST_HIGH_X)
+	int16_t joystickX = get_joystick_x();
+	if (joystickX >= JOYSTICK_REST_LOW_X && joystickX <= JOYSTICK_REST_HIGH_X)
 	{
 		joystick_x_dir = JOYSTICK_REST;
 		return 0;
@@ -78,16 +89,16 @@ uint16_t calculate_joystick_x_percent(uint16_t joystick_x)
 	else
 	{
 		uint16_t joystick_percent = 100;
-		if (joystick_x < JOYSTICK_REST_LOW_X)
+		if (joystickX < JOYSTICK_REST_LOW_X)
 		{
 			joystick_x_dir = JOYSTICK_RIGHT;
-			if (joystick_x < JOYSTICK_MIN_X)
+			if (joystickX < JOYSTICK_MIN_X)
 			{
 				return 100;
 			}
 			else
 			{
-				joystick_percent = (uint16_t)(100-(joystick_x-JOYSTICK_MIN_X)/((JOYSTICK_REST_LOW_X-JOYSTICK_MIN_X)/100));
+				joystick_percent = (uint16_t)(100-(joystickX-JOYSTICK_MIN_X)/((JOYSTICK_REST_LOW_X-JOYSTICK_MIN_X)/100));
 				if (joystick_percent == 0)
 				{
 					joystick_x_dir = JOYSTICK_REST;//prevent false joystick direction change due to rounding
@@ -98,13 +109,13 @@ uint16_t calculate_joystick_x_percent(uint16_t joystick_x)
 		else
 		{
 			joystick_x_dir = JOYSTICK_LEFT;
-			if (joystick_x > JOYSTICK_MAX_X)
+			if (joystickX > JOYSTICK_MAX_X)
 			{
 				return 100;
 			}
 			else
 			{
-				joystick_percent = (uint16_t)((joystick_x-JOYSTICK_REST_HIGH_X)/((JOYSTICK_MAX_X-JOYSTICK_REST_HIGH_X)/100));
+				joystick_percent = (uint16_t)((joystickX-JOYSTICK_REST_HIGH_X)/((JOYSTICK_MAX_X-JOYSTICK_REST_HIGH_X)/100));
 				if (joystick_percent == 0)
 				{
 					joystick_x_dir = JOYSTICK_REST;
@@ -115,9 +126,10 @@ uint16_t calculate_joystick_x_percent(uint16_t joystick_x)
 	}
 }
 
-uint16_t calculate_joystick_y_percent(uint16_t joystick_y)
+uint16_t calculate_joystick_y_percent()
 {
-	if (joystick_y >= JOYSTICK_REST_LOW_Y && joystick_y <= JOYSTICK_REST_HIGH_Y)
+	int16_t joystickY = get_joystick_y();
+	if (joystickY >= JOYSTICK_REST_LOW_Y && joystickY <= JOYSTICK_REST_HIGH_Y)
 	{
 		joystick_y_dir = JOYSTICK_REST;
 		return 0;
@@ -125,16 +137,16 @@ uint16_t calculate_joystick_y_percent(uint16_t joystick_y)
 	else
 	{
 		uint16_t joystick_percent = 100;
-		if (joystick_y < JOYSTICK_REST_LOW_Y)
+		if (joystickY < JOYSTICK_REST_LOW_Y)
 		{
 			joystick_y_dir = JOYSTICK_UP;
-			if (joystick_y < JOYSTICK_MIN_Y)
+			if (joystickY < JOYSTICK_MIN_Y)
 			{
 				return joystick_percent;
 			}
 			else
 			{
-				joystick_percent = (uint16_t)(100-(joystick_y-JOYSTICK_MIN_Y)/((JOYSTICK_REST_LOW_Y-JOYSTICK_MIN_Y)/100));
+				joystick_percent = (uint16_t)(100-(joystickY-JOYSTICK_MIN_Y)/((JOYSTICK_REST_LOW_Y-JOYSTICK_MIN_Y)/100));
 				if (joystick_percent == 0)
 				{
 					joystick_y_dir = JOYSTICK_REST;//prevent false joystick direction change due to rounding
@@ -145,13 +157,13 @@ uint16_t calculate_joystick_y_percent(uint16_t joystick_y)
 		else
 		{
 			joystick_y_dir = JOYSTICK_DOWN;
-			if (joystick_y > JOYSTICK_MAX_Y)
+			if (joystickY > JOYSTICK_MAX_Y)
 			{
 				return joystick_percent;
 			}
 			else
 			{
-				joystick_percent = (uint16_t)((joystick_y-JOYSTICK_REST_HIGH_Y)/((JOYSTICK_MAX_Y-JOYSTICK_REST_HIGH_Y)/100));
+				joystick_percent = (uint16_t)((joystickY-JOYSTICK_REST_HIGH_Y)/((JOYSTICK_MAX_Y-JOYSTICK_REST_HIGH_Y)/100));
 				if (joystick_percent == 0)
 				{
 					joystick_y_dir = JOYSTICK_REST;

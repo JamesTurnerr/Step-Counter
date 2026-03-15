@@ -4,9 +4,8 @@
  *  Created on: 12/03/2026
  *      Author: james
  */
+
 #include "task_buttons.h"
-#include "pwm.h"
-#include "task_display.h"
 
 void execute_task_buttons(void)
 {

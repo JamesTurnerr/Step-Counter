@@ -7,19 +7,21 @@
 #include "task_buttons.h"
 #include "task_blinky.h"
 #include "task_display.h"
-#include "task_joystick.h"
-#include "pwm.h"
-
+#include "uart_output.h"
 
 #define TICK_FREQUENCY_HZ 1000
 #define HZ_TO_TICKS(FREQUENCY_HZ) (TICK_FREQUENCY_HZ/FREQUENCY_HZ)
-
+static uint32_t taskBlinkyNextRun = 0;
+static uint32_t taskButtonsNextRun = 0;
+static uint32_t taskDisplayNextRun = 0;
+static uint32_t uartOutputNextRun = 0;
 
 int app_main()
 {
 	taskBlinkyNextRun = HAL_GetTick() + TASK_BLINKY_PERIOD_TICKS;
 	taskButtonsNextRun = HAL_GetTick() + TASK_BUTTONS_PERIOD_TICKS;
 	taskDisplayNextRun = HAL_GetTick() + TASK_DISPLAY_PERIOD_TICKS;
+	uartOutputNextRun = HAL_GetTick() + UART_OUTPUT_PERIOD_TICKS;
 
 	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 	rgb_colour_on(RGB_GREEN);
@@ -35,7 +37,6 @@ int app_main()
 			execute_task_blinky();
 			taskBlinkyNextRun += TASK_BLINKY_PERIOD_TICKS;
 		}
-
 		if (ticks > taskButtonsNextRun)
 		{
 			execute_task_buttons();
@@ -45,6 +46,11 @@ int app_main()
 		{
 			display_joystick_coords();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
+		}
+		if (ticks > uartOutputNextRun)
+		{
+			send_serial_debug_message();
+			uartOutputNextRun += UART_OUTPUT_PERIOD_TICKS;
 		}
 
 		//----------------------------------------------------------
