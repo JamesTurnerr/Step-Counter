@@ -19,7 +19,7 @@ void display_init(void)
 void display_joystick_coords(void)
 {
 	ssd1306_Fill(Black);
-	currentLine = 1;
+	currentLine = 0;
 	display_joystick_x();
 	display_joystick_y();
 	ssd1306_UpdateScreen();
