@@ -14,11 +14,6 @@
 #include "uart_output.h"
 #include "rgb.h"
 
-#define TICK_FREQUENCY_HZ 1000
-#define TASK_BUTTONS_FREQUENCY_HZ 67
-#define TASK_BUTTONS_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BUTTONS_FREQUENCY_HZ)
-
-
 void execute_task_buttons(void);
 
 #endif /* INC_TASK_BUTTONS_H_ */

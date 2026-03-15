@@ -13,11 +13,6 @@
 #include "ssd1306_fonts.h"
 #include "task_joystick.h"
 
-
-#define TICK_FREQUENCY_HZ 1000
-#define TASK_DISPLAY_FREQUENCY_HZ 8
-#define TASK_DISPLAY_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_DISPLAY_FREQUENCY_HZ)
-
 void display_init(void);
 void display_joystick_coords(void);
 
