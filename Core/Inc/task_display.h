@@ -15,6 +15,10 @@
 
 void display_init(void);
 void display_joystick_coords(void);
+//FSM
+void display_current_steps(void);
+void display_goal_progress(void);
+void display_distance_travelled(void);
 
 
 
