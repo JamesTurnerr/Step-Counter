@@ -8,6 +8,8 @@
 #ifndef INC_HAPTIC_FEEDBACK_H_
 #define INC_HAPTIC_FEEDBACK_H_
 
+#include "gpio.h"
+
 void toggle_haptic_feedback(void);
 
 #endif /* INC_HAPTIC_FEEDBACK_H_ */
