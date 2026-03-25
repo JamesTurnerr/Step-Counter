@@ -66,7 +66,10 @@ void display_current_steps(void)
 	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer, sizeof(buffer), "Current Steps: %d\r\n", get_step_count());
+	snprintf(buffer, sizeof(buffer), "Current Steps:\r\n");
+	ssd1306_WriteString(buffer, Font_7x10, White);
+	ssd1306_SetCursor(0, 12);
+	snprintf(buffer, sizeof(buffer), "%d\r\n", get_step_count());
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }
@@ -76,7 +79,10 @@ void display_goal_progress(void)
 	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer, sizeof(buffer), "Goal Progress: %d\r\n", get_step_count());
+	snprintf(buffer, sizeof(buffer), "Goal Progress:\r\n");
+	ssd1306_WriteString(buffer, Font_7x10, White);
+	ssd1306_SetCursor(0, 12);
+	snprintf(buffer, sizeof(buffer), "%d/%d\r\n", get_step_count(), get_goal_count());
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }
@@ -86,7 +92,10 @@ void display_distance_travelled(void)
 	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer, sizeof(buffer), "Dist Trvld: %d\r\n", get_step_count());
+	snprintf(buffer, sizeof(buffer), "Distance Traveled:\r\n");
+	ssd1306_WriteString(buffer, Font_7x10, White);
+	ssd1306_SetCursor(0, 12);
+	snprintf(buffer, sizeof(buffer), "%d\r\n", get_step_count());
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }

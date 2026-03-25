@@ -13,14 +13,6 @@ static int16_t joystickCentered = 1;
 
 void menu_update()
 {
-	if (current_menu >= 3)
-	{
-		current_menu = 0;
-	}
-	if (current_menu <= -1)
-	{
-		current_menu = 3;
-	}
 	if (calculate_joystick_x_percent() == 0)
 	{
 		joystickCentered = 1;
@@ -30,12 +22,14 @@ void menu_update()
 		if (calculate_joystick_x_percent() != 0 && get_joystick_x_direction_enum() == JOYSTICK_RIGHT && joystickCentered == 1)
 		{
 			joystickCentered = 0;
-			current_menu++;
+			if (current_menu >= 2) current_menu = 0;
+			else current_menu++;
 		}
 		if (calculate_joystick_x_percent() != 0 && get_joystick_x_direction_enum() == JOYSTICK_LEFT && joystickCentered == 1)
 		{
 			joystickCentered = 0;
-			current_menu--;
+			if (current_menu <= 0) current_menu = 2;
+			else current_menu--;
 		}
 	}
 
