@@ -20,7 +20,7 @@ void decrease_steps(int32_t count)
 	step_count -= count;
 }
 
-int32_t get_step_count()
+int32_t get_step_count(void)
 {
 	return step_count;
 }
@@ -30,7 +30,12 @@ void set_step_count(int32_t count)
 	step_count = count;
 }
 
-int32_t get_goal_count()
+int32_t get_goal_count(void)
 {
 	return goal_count;
+}
+
+void set_goal_count(int32_t count)
+{
+	goal_count = count;
 }

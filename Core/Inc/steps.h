@@ -14,5 +14,7 @@ void increase_steps(int32_t count);
 void decrease_steps(int32_t count);
 int32_t get_step_count();
 void set_step_count(int32_t count);
+int32_t get_goal_count(void);
+void set_goal_count(int32_t count);
 
 #endif /* INC_STEPS_H_ */

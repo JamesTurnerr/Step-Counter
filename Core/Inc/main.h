@@ -79,6 +79,8 @@ void Error_Handler(void);
 #define JOYSTICK_CLICK_GPIO_Port GPIOB
 #define LD2_Pin GPIO_PIN_9
 #define LD2_GPIO_Port GPIOC
+#define HAPTIC_FEEDBACK_Pin GPIO_PIN_1
+#define HAPTIC_FEEDBACK_GPIO_Port GPIOD
 #define RGB_GREEN_Pin GPIO_PIN_2
 #define RGB_GREEN_GPIO_Port GPIOD
 #define RGB_RED_Pin GPIO_PIN_3
