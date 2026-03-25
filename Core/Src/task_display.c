@@ -6,6 +6,7 @@
  */
 #include "task_display.h"
 #include "steps.h"
+#include "menu.h"
 
 uint8_t currentLine = 0;
 
@@ -43,6 +44,23 @@ void display_joystick_y(void)
 	currentLine++;
 }
 
+
+void display_menu(void)
+{
+	switch (get_current_menu())
+	{
+	case CURRENT_STEPS:
+		display_current_steps();
+		break;
+	case GOAL_PROGRESS:
+		display_goal_progress();
+		break;
+	case DISTANCE_TRAVELLED:
+		display_distance_travelled();
+		break;
+	}
+}
+
 void display_current_steps(void)
 {
 	char buffer[20];
@@ -55,14 +73,20 @@ void display_current_steps(void)
 
 void display_goal_progress(void)
 {
+	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
+	snprintf(buffer, sizeof(buffer), "Goal Progress: %d\r\n", get_step_count());
+	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }
 
 void display_distance_travelled(void)
 {
+	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
+	snprintf(buffer, sizeof(buffer), "Dist Trvld: %d\r\n", get_step_count());
+	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }

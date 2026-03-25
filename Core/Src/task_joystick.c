@@ -30,6 +30,15 @@ uint16_t get_joystick_y()
 	return raw_adc[0];
 }
 
+joystick_direction get_joystick_x_direction_enum(void)
+{
+	return joystick_x_dir;
+}
+joystick_direction get_joystick_y_direction_enum(void)
+{
+	return joystick_y_dir;
+}
+
 char* get_joystick_x_direction()
 {
 	switch(joystick_x_dir)

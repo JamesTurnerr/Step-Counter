@@ -30,7 +30,8 @@ typedef enum
 #define JOYSTICK_REST_HIGH_Y 2290
 #define JOYSTICK_MAX_Y 4090
 
-
+joystick_direction get_joystick_x_direction_enum(void);
+joystick_direction get_joystick_y_direction_enum(void);
 uint16_t get_joystick_x();
 uint16_t get_joystick_y();
 char* get_joystick_x_direction();

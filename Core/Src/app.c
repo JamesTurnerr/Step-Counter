@@ -53,7 +53,8 @@ int app_main()
 		if (ticks > taskDisplayNextRun)
 		{
 			//display_joystick_coords();
-			display_current_steps();
+			menu_update();
+			display_menu();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
 		}
 		if (ticks > uartOutputNextRun)
