@@ -66,11 +66,23 @@ void display_current_steps(void)
 	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer, sizeof(buffer), "Current Steps:\r\n");
-	ssd1306_WriteString(buffer, Font_7x10, White);
-	ssd1306_SetCursor(0, 12);
-	snprintf(buffer, sizeof(buffer), "%d\r\n", get_step_count());
-	ssd1306_WriteString(buffer, Font_7x10, White);
+	switch(get_current_steps_state_state())
+	{
+	case NUMBER_STEPS:
+		snprintf(buffer, sizeof(buffer), "Current Steps:\r\n");
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		ssd1306_SetCursor(0, 12);
+		snprintf(buffer, sizeof(buffer), "%d\r\n", get_step_count());
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		break;
+	case PERCENT_STEPS:
+		snprintf(buffer, sizeof(buffer), "Percent Steps:\r\n");
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		ssd1306_SetCursor(0, 12);
+		snprintf(buffer, sizeof(buffer), "%d%%\r\n", (int32_t)((get_step_count()*100)/get_goal_count()));
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		break;
+	}
 	ssd1306_UpdateScreen();
 }
 
@@ -92,10 +104,22 @@ void display_distance_travelled(void)
 	char buffer[20];
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
-	snprintf(buffer, sizeof(buffer), "Distance Traveled:\r\n");
-	ssd1306_WriteString(buffer, Font_7x10, White);
-	ssd1306_SetCursor(0, 12);
-	snprintf(buffer, sizeof(buffer), "%d\r\n", get_step_count());
-	ssd1306_WriteString(buffer, Font_7x10, White);
+	switch (get_distance_travelled_state_state())
+	{
+	case DISTANCE_KILOMETERS:
+		snprintf(buffer, sizeof(buffer), "Distance Traveled:\r\n");
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		ssd1306_SetCursor(0, 12);
+		snprintf(buffer, sizeof(buffer), "%dkm\r\n", get_step_count());//need to make this display a float of (get_step_count()*0.8)/1000
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		break;
+	case DISTANCE_YARDS:
+		snprintf(buffer, sizeof(buffer), "Distance Traveled:\r\n");
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		ssd1306_SetCursor(0, 12);
+		snprintf(buffer, sizeof(buffer), "%d yards\r\n", get_step_count());//need to make this display a float of (get_step_count()/1.25)*1.094
+		ssd1306_WriteString(buffer, Font_7x10, White);
+		break;
+	}
 	ssd1306_UpdateScreen();
 }
