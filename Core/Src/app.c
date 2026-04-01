@@ -8,6 +8,7 @@
 #include "task_blinky.h"
 #include "task_display.h"
 #include "uart_output.h"
+#include "test_mode.h"
 
 #define TICK_FREQUENCY_HZ 1000
 #define TASK_BLINKY_FREQUENCY_HZ 2
@@ -18,11 +19,14 @@
 #define TASK_DISPLAY_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_DISPLAY_FREQUENCY_HZ)
 #define UART_OUTPUT_FREQUENCY_HZ 4
 #define UART_OUTPUT_PERIOD_TICKS (TICK_FREQUENCY_HZ/UART_OUTPUT_FREQUENCY_HZ)
+#define TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ 40
+#define TEST_MODE_DOUBLE_TAP_PERIOD_TICKS (TICK_FREQUENCY_HZ/TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ)
 
 static uint32_t taskBlinkyNextRun = 0;
 static uint32_t taskButtonsNextRun = 0;
 static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
+static uint32_t testModeDoubleTapNextRun = 0;
 
 int app_main()
 {
@@ -61,6 +65,11 @@ int app_main()
 		{
 			send_serial_debug_message();
 			uartOutputNextRun += UART_OUTPUT_PERIOD_TICKS;
+		}
+		if (ticks > testModeDoubleTapNextRun)
+		{
+			check_test_mode_double_tap();
+			testModeDoubleTapNextRun += TEST_MODE_DOUBLE_TAP_PERIOD_TICKS;
 		}
 
 		//----------------------------------------------------------

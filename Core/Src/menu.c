@@ -7,6 +7,8 @@
 
 #include "menu.h"
 #include "task_joystick.h"
+#include "test_mode.h"
+#include "steps.h"
 
 #define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
 
@@ -19,6 +21,8 @@ current_steps_state distance_travelled_state_state = DISTANCE_KILOMETERS;
 void menu_left(void);
 void menu_right(void);
 void toggle_units(void);
+void increase_steps_by_joystick(void);
+void decrease_steps_by_joystick(void);
 
 void menu_update()
 {
@@ -34,9 +38,23 @@ void menu_update()
 	{
 		menu_left();
 	}
-	if (calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD && get_joystick_y_direction_enum() == JOYSTICK_UP && joystickCentered == 1)
+	if (is_in_test_mode() == 0)
 	{
-		toggle_units();
+		if (calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD && get_joystick_y_direction_enum() == JOYSTICK_UP && joystickCentered == 1)
+		{
+			toggle_units();
+		}
+	}
+	else
+	{
+		if (get_joystick_y_direction_enum() == JOYSTICK_UP)
+		{
+			increase_steps_by_joystick();
+		}
+		if (get_joystick_y_direction_enum() == JOYSTICK_DOWN)
+		{
+			decrease_steps_by_joystick();
+		}
 	}
 }
 
@@ -88,4 +106,14 @@ current_steps_state get_current_steps_state_state(void)
 current_steps_state get_distance_travelled_state_state(void)
 {
 	return distance_travelled_state_state;
+}
+
+void increase_steps_by_joystick(void)
+{
+	increase_test_mode_steps(calculate_joystick_y_percent()*4);
+}
+
+void decrease_steps_by_joystick(void)
+{
+	decrease_test_mode_steps(calculate_joystick_y_percent()*4);
 }

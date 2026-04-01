@@ -7,6 +7,7 @@
 
 #include "task_buttons.h"
 #include "steps.h"
+#include "test_mode.h"
 
 void execute_task_buttons(void)
 {
@@ -26,7 +27,8 @@ void execute_task_buttons(void)
 				break;
 			case 1:		//SW2
 				rgb_led_toggle(3);
-				toggle_serial_debugging();
+				test_mode_button_pressed();
+				//toggle_serial_debugging();
 				break;
 			case 2:		//SW4
 				rgb_led_toggle(0);

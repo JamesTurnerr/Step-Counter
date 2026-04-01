@@ -7,6 +7,7 @@
 #include "task_display.h"
 #include "steps.h"
 #include "menu.h"
+#include "test_mode.h"
 
 uint8_t currentLine = 0;
 
@@ -83,6 +84,9 @@ void display_current_steps(void)
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 	}
+	ssd1306_SetCursor(0, 24);
+	snprintf(buffer, sizeof(buffer), "test mode %d\r\n", is_in_test_mode());
+	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 }
 
