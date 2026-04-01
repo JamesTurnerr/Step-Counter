@@ -17,7 +17,7 @@ void increase_steps(int32_t count)
 
 void increase_test_mode_steps(int32_t count)
 {
-	if (step_count <= goal_count-10 && count <= goal_count-step_count)
+	if (step_count <= goal_count-10 && count <= goal_count-10-step_count)
 	{
 		step_count += count;
 	}
