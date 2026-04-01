@@ -11,5 +11,7 @@
 #include "gpio.h"
 
 void toggle_haptic_feedback(void);
+void turn_on_haptic_feedback(void);
+void turn_off_haptic_feedback(void);
 
 #endif /* INC_HAPTIC_FEEDBACK_H_ */
