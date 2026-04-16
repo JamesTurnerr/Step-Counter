@@ -4,11 +4,18 @@
  *  Created on: 23/02/2026
  *      Author: jnt38
  */
+#include "lcd_screen.h"
 #include "task_buttons.h"
 #include "task_blinky.h"
 #include "task_display.h"
 #include "uart_output.h"
 #include "test_mode.h"
+#include "pwm.h"
+
+#include "menu.h"
+#include "buttons.h"
+#include "joystick.h"
+
 
 #define TICK_FREQUENCY_HZ 1000
 #define TASK_BLINKY_FREQUENCY_HZ 2
@@ -22,11 +29,17 @@
 #define TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ 40
 #define TEST_MODE_DOUBLE_TAP_PERIOD_TICKS (TICK_FREQUENCY_HZ/TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ)
 
+#define JOYSTICK_PRESS_TICKS 1000
+
 static uint32_t taskBlinkyNextRun = 0;
 static uint32_t taskButtonsNextRun = 0;
 static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
 static uint32_t testModeDoubleTapNextRun = 0;
+
+static bool checking;
+static uint32_t check_time;
+
 
 int app_main()
 {
@@ -35,10 +48,15 @@ int app_main()
 	taskDisplayNextRun = HAL_GetTick() + TASK_DISPLAY_PERIOD_TICKS;
 	uartOutputNextRun = HAL_GetTick() + UART_OUTPUT_PERIOD_TICKS;
 
+
+
+
 	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 	rgb_colour_on(RGB_GREEN);
 	buttons_init();
 	display_init();
+	adc_init();
+
 	while(1)
 	{
 		//-- TASK SCHEDULER ----------------------------------------
@@ -53,6 +71,27 @@ int app_main()
 		{
 			execute_task_buttons();
 			taskButtonsNextRun += TASK_BUTTONS_PERIOD_TICKS;
+
+			if (get_joystick_pushed())
+			{
+				if (!checking)
+				{
+					check_time = HAL_GetTick() + JOYSTICK_PRESS_TICKS;
+					checking = true;
+				} else {
+					if (ticks >= check_time)
+					{
+						new_set_goal_pushed();
+                        checking = false;
+					}
+				}
+			} else {
+
+    		   revert_set_goal_pushed();
+    		   checking = false;
+			}
+
+
 		}
 		if (ticks > taskDisplayNextRun)
 		{
@@ -70,6 +109,8 @@ int app_main()
 		{
 			check_test_mode_double_tap();
 			testModeDoubleTapNextRun += TEST_MODE_DOUBLE_TAP_PERIOD_TICKS;
+
+
 		}
 
 		//----------------------------------------------------------

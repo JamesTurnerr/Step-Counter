@@ -5,8 +5,8 @@
  *      Author: james
  */
 
-#ifndef INC_TASK_JOYSTICK_H_
-#define INC_TASK_JOYSTICK_H_
+#ifndef INC_JOYSTICK_H_
+#define INC_JOYSTICK_H_
 
 #include <stdint.h>
 #include "adc.h"
@@ -30,14 +30,17 @@ typedef enum
 #define JOYSTICK_REST_HIGH_Y 2290
 #define JOYSTICK_MAX_Y 4090
 
+
+void adc_init(void);
 joystick_direction get_joystick_x_direction_enum(void);
 joystick_direction get_joystick_y_direction_enum(void);
-uint16_t get_joystick_x();
-uint16_t get_joystick_y();
-char* get_joystick_x_direction();
-char* get_joystick_y_direction();
-uint16_t calculate_joystick_x_percent();
-uint16_t calculate_joystick_y_percent();
+uint16_t get_joystick_x(void);
+uint16_t get_joystick_y(void);
+uint16_t get_pot(void);
+char* get_joystick_x_direction(void);
+char* get_joystick_y_direction(void);
+uint16_t calculate_joystick_x_percent(void);
+uint16_t calculate_joystick_y_percent(void);
 
 
-#endif /* INC_TASK_JOYSTICK_H_ */
+#endif /* INC_JOYSTICK_H_ */

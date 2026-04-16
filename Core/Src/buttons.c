@@ -19,7 +19,7 @@
 #include "buttons.h"
 #include "stm32c0xx_hal.h"
 
-#define NUM_BUT_POLLS 3
+#define NUM_BUT_POLLS 4
 
 // *******************************************************
 // Typedefs
@@ -66,6 +66,12 @@ buttonProperties_t buttons[NUM_BUTTONS] =
 		{
 			.port = GPIOC,
 			.pin = GPIO_PIN_10,
+			.normalState = GPIO_PIN_RESET
+		},
+		[JOYSTICK_PUSH] =
+		{
+	        .port = GPIOB,
+			.pin = GPIO_PIN_1,
 			.normalState = GPIO_PIN_RESET
 		}
 };

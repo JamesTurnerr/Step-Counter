@@ -5,18 +5,22 @@
  *      Author: james
  */
 
+#include <stdbool.h>
+
+#include "joystick.h"
 #include "menu.h"
-#include "task_joystick.h"
 #include "test_mode.h"
 #include "steps.h"
 
 #define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
 
-static menu_display_type current_menu = CURRENT_STEPS;
-static int16_t joystickCentered = 1;
+static menu_display_type current_menu = DISTANCE_TRAVELLED;
+static int16_t joystickCentered = 1;    // must return to
 
 current_steps_state current_steps_state_state = NUMBER_STEPS;
 current_steps_state distance_travelled_state_state = DISTANCE_KILOMETERS;
+
+
 
 void menu_left(void);
 void menu_right(void);
@@ -24,25 +28,41 @@ void toggle_units(void);
 void increase_steps_by_joystick(void);
 void decrease_steps_by_joystick(void);
 
-void menu_update()
+void menu_update(void)
+
 {
+	//static bool prev_setting_goal = false;  // to detect changes for menu update
+
+	// for left/right of joystick
 	if (calculate_joystick_x_percent() <= JOYSTICK_THRESHOLD && calculate_joystick_y_percent() <= JOYSTICK_THRESHOLD)//joystick is in the rest position in the x and y axis
 	{
-		joystickCentered = 1;
+		joystickCentered = 1;    // track if joystick is idle.
 	}
-	if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_RIGHT && joystickCentered == 1)
+
+	if (current_menu != SET_GOAL_STATE)
 	{
-		menu_right();
+
+		if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_RIGHT && joystickCentered == 1)
+		{
+			menu_right();
+		}
+		else if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_LEFT && joystickCentered == 1)
+		{
+			menu_left();
+		}
 	}
-	if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_LEFT && joystickCentered == 1)
-	{
-		menu_left();
-	}
-	if (is_in_test_mode() == 0)
+
+
+
+
+
+
+	// for up/down of joystick
+	if (is_in_test_mode() == 0)   // you have up/down action controlling steps in test mode
 	{
 		if (calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD && get_joystick_y_direction_enum() == JOYSTICK_UP && joystickCentered == 1)
 		{
-			toggle_units();
+			toggle_units();   // but DONT change display state
 		}
 	}
 	else
@@ -56,21 +76,83 @@ void menu_update()
 			decrease_steps_by_joystick();
 		}
 	}
+
+
+
+
 }
+
+
+
+
+
+
+void new_set_goal_pushed(void)   // this is called after a successful 1s push of the joystick.
+{
+	if (current_menu == GOAL_PROGRESS)
+	{
+		current_menu = SET_GOAL_STATE;
+	}
+	else if (current_menu == SET_GOAL_STATE)
+	{
+	    // the important stuff
+
+		current_menu = GOAL_PROGRESS;
+
+	}
+}
+
+
+
+void revert_set_goal_pushed()  // don't change anything
+{
+    if (current_menu == SET_GOAL_STATE)
+    {
+    	current_menu = GOAL_PROGRESS;
+    }
+
+
+}
+
+
+
+
+
+
+
 
 void menu_left(void)
 {
 	joystickCentered = 0;
-	if (current_menu <= 0) current_menu = 2;
-	else current_menu--;
+
+	if (current_menu <= 2)
+	{
+	    if (current_menu == 0)
+	    {
+	    	current_menu = 2;
+	    } else {
+	    	current_menu--;
+	    }
+	}
 }
 
 void menu_right(void)
 {
+
 	joystickCentered = 0;
-	if (current_menu >= 2) current_menu = 0;
-	else current_menu++;
+
+	if (current_menu <= 2)
+	{
+	    if (current_menu == 2)
+	    {
+	    	current_menu = 0;
+	    } else {
+	    	current_menu++;
+	    }
+	}
 }
+
+
 
 void toggle_units(void)
 {
@@ -85,6 +167,7 @@ void toggle_units(void)
 		distance_travelled_state_state++;
 		if (distance_travelled_state_state > 1) distance_travelled_state_state = 0;
 		break;
+
 	}
 }
 
@@ -93,10 +176,12 @@ menu_display_type get_current_menu(void)
 	return current_menu;
 }
 
-void set_current_menu(menu_display_type menu_state)
+bool get_setting_goal(void)
 {
-	current_menu = menu_state;
+	return (current_menu == SET_GOAL_STATE);
+
 }
+
 
 current_steps_state get_current_steps_state_state(void)
 {

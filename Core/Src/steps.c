@@ -21,13 +21,16 @@ void increase_test_mode_steps(int32_t count)
 {
 	if (step_count < goal_count-10)
 	{
-		if (step_count <= goal_count-10 && count <= goal_count-10-step_count)
+
+
+		if (step_count + count > goal_count-10)
 		{
-			step_count += count;
+			step_count = goal_count-10;
 		}
 		else
 		{
-			step_count = goal_count-10;
+
+			step_count += count;
 		}
 		check_goal_achieved();
 	}
@@ -42,7 +45,7 @@ void decrease_steps(int32_t count)
 
 void decrease_test_mode_steps(int32_t count)
 {
-	if (step_count >= 0 && count <= step_count)
+	if (count <= step_count)
 	{
 		step_count -= count;
 	}

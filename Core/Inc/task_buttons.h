@@ -8,13 +8,11 @@
 #ifndef INC_TASK_BUTTONS_H_
 #define INC_TASK_BUTTONS_H_
 
-#include "buttons.h"
-#include "pwm.h"
-#include "task_display.h"
-#include "uart_output.h"
-#include "rgb.h"
+
+#include <stdbool.h>
 
 void execute_task_buttons(void);
+bool get_joystick_pushed(void);
 
 #endif /* INC_TASK_BUTTONS_H_ */
 

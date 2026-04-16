@@ -5,29 +5,39 @@
  *      Author: james
  */
 
-#include "task_joystick.h"
+#include "joystick.h"
 
-uint16_t raw_adc[2];
+
+uint16_t raw_adc[3];
 joystick_direction joystick_x_dir = JOYSTICK_REST;
 joystick_direction joystick_y_dir = JOYSTICK_REST;
 
-void update_joystick(void);
 
-void update_joystick(void)
+
+
+
+void adc_init(void)
 {
-	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);  // start in continuous mode.
 }
+
 
 uint16_t get_joystick_x()
 {
-	update_joystick();
+
 	return raw_adc[1];
 }
 
 uint16_t get_joystick_y()
 {
-	update_joystick();
+
 	return raw_adc[0];
+}
+uint16_t get_pot()
+{
+
+	return raw_adc[3];
+
 }
 
 joystick_direction get_joystick_x_direction_enum(void)
