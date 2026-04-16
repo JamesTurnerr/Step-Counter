@@ -4,44 +4,42 @@
  *  Created on: 25/03/2026
  *      Author: james
  */
+#include <stdint.h>
 
 #include "steps.h"
 #include "haptic_feedback.h"
+#include "goal.h"
 
-static int32_t step_count = 0;
-static int32_t goal_count = 1000;
+static int16_t step_count = 0;
+
 
 void increase_steps(int32_t count)
 {
 	step_count += count;
-	check_goal_achieved();
 }
+
 
 void increase_test_mode_steps(int32_t count)
 {
-	if (step_count < goal_count-10)
+	uint16_t goal = get_goal_count();
+	if (step_count <  goal - 10)
 	{
 
 
-		if (step_count + count > goal_count-10)
+		if (step_count + count > goal - 10)
 		{
-			step_count = goal_count-10;
+			step_count = goal - 10;
 		}
 		else
 		{
-
-			step_count += count;
+			increase_steps(count);
 		}
-		check_goal_achieved();
+
 	}
 
+
 }
 
-void decrease_steps(int32_t count)
-{
-	step_count -= count;
-	check_goal_achieved();
-}
 
 void decrease_test_mode_steps(int32_t count)
 {
@@ -53,34 +51,24 @@ void decrease_test_mode_steps(int32_t count)
 	{
 		step_count = 0;
 	}
-	check_goal_achieved();
+
 }
 
-int32_t get_step_count(void)
+uint16_t get_step_count(void)   // for lcd_screen display
 {
 	return step_count;
 }
 
-void set_step_count(int32_t count)
-{
-	step_count = count;
-	check_goal_achieved();
-}
 
-int32_t get_goal_count(void)
-{
-	return goal_count;
-}
 
-void set_goal_count(int32_t count)
-{
-	goal_count = count;
-	check_goal_achieved();
-}
+
+
+// hmmmm do later
 
 void check_goal_achieved(void)
 {
-	if (step_count >= goal_count)
+
+	if (step_count >= get_goal_count())
 	{
 		turn_on_haptic_feedback();
 	}
@@ -88,4 +76,25 @@ void check_goal_achieved(void)
 	{
 		turn_off_haptic_feedback();
 	}
+}
+
+
+
+static char* get_distance_m(void)     // a bit longer for this one
+{
+
+	NULL;
+
+}
+
+// these must be null terminated.    12.15  Km, so 6 long?
+char* get_distance_km(void)
+{
+	NULL;
+}
+
+
+char* get_distance_yard(void)      // conv from meters!!, no decimal place, 5 digits - 6 long with \0
+{
+	NULL;
 }

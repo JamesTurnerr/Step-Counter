@@ -16,11 +16,6 @@
 #include <stdint.h>
 #include "pwm.h"
 
-#include "ssd1306.h"
-#include "ssd1306_conf.h"
-#include "ssd1306_fonts.h"
-
-
 
 #define JOYSTICK_PRESS_TICKS 1000
 
@@ -54,8 +49,7 @@ void execute_task_buttons(uint32_t ticks)
 						if (ticks > check_time)
 						{
 							new_set_goal_pushed();
-							ssd1306_Fill(Black);
-							ssd1306_UpdateScreen();
+
 						}
 						else
 						{

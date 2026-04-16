@@ -11,6 +11,7 @@
 #include "menu.h"
 #include "test_mode.h"
 #include "steps.h"
+#include "goal.h"
 
 #define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
 
@@ -84,9 +85,6 @@ void menu_update(void)
 
 
 
-
-
-
 void new_set_goal_pushed(void)   // this is called after a successful 1s push of the joystick.
 {
 	if (current_menu == GOAL_PROGRESS)
@@ -97,7 +95,7 @@ void new_set_goal_pushed(void)   // this is called after a successful 1s push of
 	else if (current_menu == SET_GOAL_STATE)
 	{
 	    // the important stuff
-
+        set_new_goal();
 		current_menu = GOAL_PROGRESS;
 
 	}
@@ -111,7 +109,6 @@ void revert_set_goal_pushed()  // don't change anything
     {
     	current_menu = GOAL_PROGRESS;
     }
-
 
 }
 
@@ -160,14 +157,17 @@ void toggle_units(void)
 	joystickCentered = 0;
 	switch(current_menu)
 	{
-	case CURRENT_STEPS:
-		current_steps_state_state++;
-		if (current_steps_state_state > 1) current_steps_state_state = 0;
-		break;
-	case DISTANCE_TRAVELLED:
-		distance_travelled_state_state++;
-		if (distance_travelled_state_state > 1) distance_travelled_state_state = 0;
-		break;
+		case CURRENT_STEPS:
+			current_steps_state_state++;
+			if (current_steps_state_state > 1) current_steps_state_state = 0;
+			break;
+		case DISTANCE_TRAVELLED:
+			distance_travelled_state_state++;
+			if (distance_travelled_state_state > 1) distance_travelled_state_state = 0;
+			break;
+
+		default:
+			NULL;
 
 	}
 }

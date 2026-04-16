@@ -13,7 +13,7 @@
 #include "ssd1306.h"
 #include "ssd1306_conf.h"
 #include "ssd1306_fonts.h"
-
+#include <stdio.h>
 
 void display_init(void);
 void display_joystick_coords(void);
