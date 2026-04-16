@@ -31,7 +31,7 @@ typedef enum
 #define JOYSTICK_MAX_Y 4090
 
 
-void adc_init(void);
+void adc_update();
 joystick_direction get_joystick_x_direction_enum(void);
 joystick_direction get_joystick_y_direction_enum(void);
 uint16_t get_joystick_x(void);

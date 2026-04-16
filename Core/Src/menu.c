@@ -91,6 +91,7 @@ void new_set_goal_pushed(void)   // this is called after a successful 1s push of
 {
 	if (current_menu == GOAL_PROGRESS)
 	{
+
 		current_menu = SET_GOAL_STATE;
 	}
 	else if (current_menu == SET_GOAL_STATE)

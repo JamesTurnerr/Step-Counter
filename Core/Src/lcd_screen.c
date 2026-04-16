@@ -98,8 +98,7 @@ void display_goal_progress(void)
 void display_setting_goal(void)
 {
 	// use getters from goal.c
-
-	NULL;
+    NULL;
 }
 
 void display_distance_travelled(void)

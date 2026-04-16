@@ -8,11 +8,11 @@
 #ifndef INC_TASK_BUTTONS_H_
 #define INC_TASK_BUTTONS_H_
 
-
+#include <stdint.h>
 #include <stdbool.h>
 
-void execute_task_buttons(void);
-bool get_joystick_pushed(void);
+void execute_task_buttons(uint32_t ticks);
+
 
 #endif /* INC_TASK_BUTTONS_H_ */
 

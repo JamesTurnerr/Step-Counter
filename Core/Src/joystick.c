@@ -6,7 +6,7 @@
  */
 
 #include "joystick.h"
-
+#include <stdbool.h>
 
 uint16_t raw_adc[3];
 joystick_direction joystick_x_dir = JOYSTICK_REST;
@@ -16,8 +16,11 @@ joystick_direction joystick_y_dir = JOYSTICK_REST;
 
 
 
-void adc_init(void)
+
+
+void adc_update(void)
 {
+
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);  // start in continuous mode.
 }
 
@@ -25,18 +28,18 @@ void adc_init(void)
 uint16_t get_joystick_x()
 {
 
-	return raw_adc[1];
+	return raw_adc[2];
 }
 
 uint16_t get_joystick_y()
 {
 
-	return raw_adc[0];
+	return raw_adc[1];
 }
 uint16_t get_pot()
 {
 
-	return raw_adc[3];
+	return raw_adc[0];
 
 }
 
@@ -192,3 +195,5 @@ uint16_t calculate_joystick_y_percent()
 		}
 	}
 }
+
+

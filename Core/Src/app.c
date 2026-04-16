@@ -12,9 +12,8 @@
 #include "test_mode.h"
 #include "pwm.h"
 
-#include "menu.h"
+
 #include "buttons.h"
-#include "joystick.h"
 
 
 #define TICK_FREQUENCY_HZ 1000
@@ -29,7 +28,7 @@
 #define TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ 40
 #define TEST_MODE_DOUBLE_TAP_PERIOD_TICKS (TICK_FREQUENCY_HZ/TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ)
 
-#define JOYSTICK_PRESS_TICKS 1000
+
 
 static uint32_t taskBlinkyNextRun = 0;
 static uint32_t taskButtonsNextRun = 0;
@@ -37,8 +36,7 @@ static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
 static uint32_t testModeDoubleTapNextRun = 0;
 
-static bool checking;
-static uint32_t check_time;
+
 
 
 int app_main()
@@ -55,7 +53,7 @@ int app_main()
 	rgb_colour_on(RGB_GREEN);
 	buttons_init();
 	display_init();
-	adc_init();
+
 
 	while(1)
 	{
@@ -69,33 +67,20 @@ int app_main()
 		}
 		if (ticks > taskButtonsNextRun)
 		{
-			execute_task_buttons();
+			execute_task_buttons(ticks);
+
 			taskButtonsNextRun += TASK_BUTTONS_PERIOD_TICKS;
-
-			if (get_joystick_pushed())
-			{
-				if (!checking)
-				{
-					check_time = HAL_GetTick() + JOYSTICK_PRESS_TICKS;
-					checking = true;
-				} else {
-					if (ticks >= check_time)
-					{
-						new_set_goal_pushed();
-                        checking = false;
-					}
-				}
-			} else {
-
-    		   revert_set_goal_pushed();
-    		   checking = false;
-			}
-
-
 		}
+
+
+
+
+
+
 		if (ticks > taskDisplayNextRun)
 		{
 			//display_joystick_coords();
+			adc_update();
 			menu_update();
 			display_menu();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
