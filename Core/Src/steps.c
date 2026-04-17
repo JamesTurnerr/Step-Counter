@@ -6,16 +6,19 @@
  */
 #include <stdint.h>
 #include <stdio.h>
+#include <stdbool.h>
 
 #include "steps.h"
 #include "haptic_feedback.h"
 #include "goal.h"
 
 
+#define MAX_DIGITS 6
+#define BUFFER_LENGTH (MAX_DIGITS + 2)
 
 static int16_t step_count = 0;
 
-static char number_buffer[8];
+static char number_buffer[BUFFER_LENGTH];
 
 
 
@@ -88,41 +91,82 @@ void check_goal_achieved(void)
 static uint32_t get_distance_m(void)     // a bit longer for this one
 {
     return 8 * step_count; // infer +1 (decimal places)
-
+//step count once finished debugging.
 
 }
 
 
-static void float_conv(uint8_t len)
+static void float_conv(uint8_t len, uint8_t digits)
 {
-
-	uint8_t start_idx = len -1;  // always, since length >= 1 for a uint.
 	uint8_t dp_idx;
 	uint8_t shift;
+	uint8_t end_idx = 0;
+	uint8_t i;
+
+	uint8_t start_idx;
+	if (len > digits) {
+		start_idx = digits - 1;
+	} else {
+	    start_idx = len - 1;
+	}
+
+
+	bool starting_zero = false;
+
 
 	if ((len - 4) < 1)
 	{
 		dp_idx = 1;   // basically locking it, so we refer to increasing shift count
 		shift = 4 - len + 2;
+        starting_zero = true;
 
 	} else {
 		dp_idx = len - 4;
 		shift = 1;
+		end_idx = dp_idx;
 	}
 
-	uint8_t end_idx = (len == 1) ? 0 : dp_idx;   // if to make range being 1
 
-	for (uint8_t i = start_idx; i >= end_idx; i--)
+    if (start_idx >= end_idx)
+    {
+		i = start_idx + 1;
+		do {
+			i--;
+			if (i < digits + 2 - shift) {
+				number_buffer[i + shift] = number_buffer[i];
+			}
+
+		} while (i != end_idx);
+    }
+
+	// use this for 0 padding on right
+	for (i = start_idx + shift + 1; i < (BUFFER_LENGTH - 1) ; i++)
 	{
-		number_buffer[i + shift] = number_buffer[i];
+		number_buffer[i] = '0';
 
 	}
 
-	number_buffer[dp_idx] = '.';
+	// use this for no padding.
+	//if (len + shift < ((shift > 0) ? digits + 1 : digits))
+	//{
+	//	number_buffer[len + shift] = '\0';
+	//}
+
+
+	if (starting_zero) {
+		number_buffer[0] = '0';
+	}
+
+
+	if (dp_idx == digits) {
+		number_buffer[dp_idx] = '\0';
+	} else {
+	    number_buffer[dp_idx] = '.';
+	}
 }
 
 
-// these must be null terminated.    12.15  Km, so 6 long?
+
 char* get_distance_km(uint8_t digits)    // max DIGITS is 6.
 {
 
@@ -130,7 +174,7 @@ char* get_distance_km(uint8_t digits)    // max DIGITS is 6.
 
     uint8_t len = snprintf(number_buffer, digits + 2, "%lu", whole_value);   // so max length is 5!!
 
-    float_conv(len);
+    float_conv(len, digits);
 
 
     number_buffer[digits + 1] = '\0';  // the end of our string may get shifted out.
@@ -141,11 +185,11 @@ char* get_distance_km(uint8_t digits)    // max DIGITS is 6.
 
 char* get_distance_yards(uint8_t digits)      // conv from meters!!, no decimal place, 5 digits - 6 long with \0
 {
-	uint32_t whole_value  = 914 * get_distance_m();   // yards is +3 dp, so +4 ASWELL.
+	uint32_t whole_value  = ((1000 * get_distance_m()) / 914) * 1000;  // +4 ASWELL.
 
     uint8_t len = snprintf(number_buffer, digits + 2, "%lu", whole_value);
 
-    float_conv(len);
+    float_conv(len, digits);
 
     number_buffer[digits + 1] = '\0';  // the end of our string may get shifted out.
 
