@@ -33,7 +33,7 @@ typedef enum
 current_steps_state get_current_steps_state_state(void);
 current_steps_state get_distance_travelled_state_state(void);
 
-void menu_update(void);
+void menu_update(uint32_t);
 void new_set_goal_pushed(void);
 void revert_set_goal_pushed(void);
 

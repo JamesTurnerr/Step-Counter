@@ -12,10 +12,11 @@
 #include "test_mode.h"
 #include "steps.h"
 #include "goal.h"
+#include "task_buzzer.h"
 
 #define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
 
-static menu_display_type current_menu = GOAL_PROGRESS;
+static menu_display_type current_menu = CURRENT_STEPS;
 static int16_t joystickCentered = 1;    // must return to
 
 current_steps_state current_steps_state_state = NUMBER_STEPS;
@@ -29,7 +30,7 @@ void toggle_units(void);
 void increase_steps_by_joystick(void);
 void decrease_steps_by_joystick(void);
 
-void menu_update(void)
+void menu_update(uint32_t ticks)
 
 {
 	//static bool prev_setting_goal = false;  // to detect changes for menu update
@@ -40,18 +41,23 @@ void menu_update(void)
 		joystickCentered = 1;    // track if joystick is idle.
 	}
 
-	if (current_menu != SET_GOAL_STATE)
-	{
 
-		if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_RIGHT && joystickCentered == 1)
-		{
+	if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_RIGHT && joystickCentered == 1)
+	{
+		register_activity(ticks);
+		if (current_menu != SET_GOAL_STATE) {
 			menu_right();
 		}
-		else if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_LEFT && joystickCentered == 1)
-		{
+
+	}
+	else if (calculate_joystick_x_percent() >= JOYSTICK_THRESHOLD && get_joystick_x_direction_enum() == JOYSTICK_LEFT && joystickCentered == 1)
+	{
+		register_activity(ticks);
+		if (current_menu != SET_GOAL_STATE) {
 			menu_left();
 		}
 	}
+
 
 
 
@@ -63,6 +69,7 @@ void menu_update(void)
 	{
 		if (calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD && get_joystick_y_direction_enum() == JOYSTICK_UP && joystickCentered == 1)
 		{
+			register_activity(ticks);
 			toggle_units();   // but DONT change display state
 		}
 	}
@@ -70,10 +77,12 @@ void menu_update(void)
 	{
 		if (get_joystick_y_direction_enum() == JOYSTICK_UP)
 		{
+			register_activity(ticks);
 			increase_steps_by_joystick();
 		}
 		if (get_joystick_y_direction_enum() == JOYSTICK_DOWN)
 		{
+			register_activity(ticks);
 			decrease_steps_by_joystick();
 		}
 	}
@@ -105,6 +114,7 @@ void new_set_goal_pushed(void)   // this is called after a successful 1s push of
 
 void revert_set_goal_pushed()  // don't change anything
 {
+
     if (current_menu == SET_GOAL_STATE)
     {
     	current_menu = GOAL_PROGRESS;
@@ -155,6 +165,7 @@ void menu_right(void)
 void toggle_units(void)
 {
 	joystickCentered = 0;
+
 	switch(current_menu)
 	{
 		case CURRENT_STEPS:

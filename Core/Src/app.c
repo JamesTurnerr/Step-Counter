@@ -9,10 +9,11 @@
 #include "task_blinky.h"
 #include "task_display.h"
 #include "uart_output.h"
+#include "task_buzzer.h"
 #include "test_mode.h"
 #include "pwm.h"
 
-
+#include "menu.h"
 #include "buttons.h"
 
 
@@ -27,7 +28,8 @@
 #define UART_OUTPUT_PERIOD_TICKS (TICK_FREQUENCY_HZ/UART_OUTPUT_FREQUENCY_HZ)
 #define TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ 40
 #define TEST_MODE_DOUBLE_TAP_PERIOD_TICKS (TICK_FREQUENCY_HZ/TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ)
-
+#define TASK_BUZZER_FREQUENCY_HZ 20
+#define TASK_BUZZER_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BUZZER_FREQUENCY_HZ)
 
 
 static uint32_t taskBlinkyNextRun = 0;
@@ -35,7 +37,7 @@ static uint32_t taskButtonsNextRun = 0;
 static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
 static uint32_t testModeDoubleTapNextRun = 0;
-
+static uint32_t taskBuzzerNextRun = 0;
 
 
 
@@ -45,7 +47,7 @@ int app_main()
 	taskButtonsNextRun = HAL_GetTick() + TASK_BUTTONS_PERIOD_TICKS;
 	taskDisplayNextRun = HAL_GetTick() + TASK_DISPLAY_PERIOD_TICKS;
 	uartOutputNextRun = HAL_GetTick() + UART_OUTPUT_PERIOD_TICKS;
-
+	taskBuzzerNextRun = HAL_GetTick() + TASK_BUZZER_PERIOD_TICKS;
 
 
 
@@ -81,7 +83,7 @@ int app_main()
 		{
 			//display_joystick_coords();
 			adc_update();
-			menu_update();
+			menu_update(ticks);
 			display_menu();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
 		}
@@ -96,6 +98,12 @@ int app_main()
 			testModeDoubleTapNextRun += TEST_MODE_DOUBLE_TAP_PERIOD_TICKS;
 
 
+		}
+
+		if (ticks > taskBuzzerNextRun)
+		{
+			buzzer_updates(ticks);
+			taskBuzzerNextRun += TASK_BUZZER_PERIOD_TICKS;
 		}
 
 		//----------------------------------------------------------

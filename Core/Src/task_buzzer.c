@@ -7,23 +7,32 @@
 
 
 #include <stdlib.h>
+#include <stdbool.h>
 #include "task_buzzer.h"
+#include "goal.h"
+#include "steps.h"
 
-#define TIMEOUT 10
 
-#define MINUTE_PERIOD 1000
-#define ON_PERIOD MINUTE_PERIOD
-#define OFF_MINUTES 2
-#define OFF_PERIOD (60*OFF_MINUTES*MINUTE_PERIOD)  // 5 minutes
+#define TIMEOUT 50
+
+#define SECOND_PERIOD 1000
+#define ON_PERIOD 2*SECOND_PERIOD
+#define OFF_SECONDS 10
+
+#define OFF_PERIOD (OFF_SECONDS*SECOND_PERIOD)
 
 
 
 
 static uint32_t last_activity = 0;
 static bool alert = false;
+static buzzerState_t buzzer_state = REST;
 
 
-static buzzerState_t buzzer_state;
+static void switch_buzzer(void);
+//static void toggle_haptic_feedback(void);
+static void turn_on_haptic_feedback(void);
+static void turn_off_haptic_feedback(void);
 
 
 void register_activity(uint32_t ticks)    // expose for task handlers to call this
@@ -35,58 +44,69 @@ void register_activity(uint32_t ticks)    // expose for task handlers to call th
 
 
 
-
-
 // put into task squedular.
 void buzzer_updates(uint32_t ticks)
 
 {
-
-
+    static uint32_t timestamp;
+    static bool old_goal_gate = false;
 
 	if (alert) {
 		if (ticks < (last_activity + TIMEOUT))
 		{
+
 			switch_buzzer();
 
 		} else {
 
 
 			switch (buzzer_state)
-				{
+			{
 
-					case ON:
-
-
+				case ON:
+					if (ticks > timestamp)
+					{
 						turn_off_haptic_feedback();
 						timestamp = ticks + OFF_PERIOD;
-						break;
+						buzzer_state = OFF;
+					}
+					break;
 
-					case OFF:
-
-
-
+				case OFF:
+					if (ticks > timestamp)
+					{
 						turn_on_haptic_feedback();
 						timestamp = ticks + ON_PERIOD;
+						buzzer_state = ON;
+					}
+					break;
 
-					default:
-						NULL;
-				}
+
+				default:
+					NULL;
+			}
 		}
 
+	}
 
-
-	} else {
+	if (!alert) {
 
 
 		buzzer_state = REST;
 
+
 		if (get_step_count() >= get_goal_count())
 		{
-		    switch_buzzer();
-		    timestamp = ticks + ON_PERIOD;
-		}
+		   if (old_goal_gate == false) {
 
+		       switch_buzzer();
+		       timestamp = ticks + ON_PERIOD;
+		       old_goal_gate = true;
+		   }
+		} else {
+
+			old_goal_gate = false;
+		}
 
 	}
 
@@ -96,15 +116,11 @@ void buzzer_updates(uint32_t ticks)
 
 
 
-
-void switch_buzzer()
+static void switch_buzzer(void)
 {
      if (alert) {
 
-
-
     	 turn_off_haptic_feedback();
-
 
      } else {
 
@@ -117,27 +133,17 @@ void switch_buzzer()
 }
 
 
+//static void toggle_haptic_feedback(void)
+//{
+//	HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_1);
+//}
 
-
-
-
-
-
-
-
-
-
-void toggle_haptic_feedback(void)
-{
-	HAL_GPIO_TogglePin(GPIOD, GPIO_PIN_1);
-}
-
-void turn_on_haptic_feedback(void)
+static void turn_on_haptic_feedback(void)
 {
 	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_1, GPIO_PIN_SET);
 }
 
-void turn_off_haptic_feedback(void)
+static void turn_off_haptic_feedback(void)
 {
 	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_1, GPIO_PIN_RESET);
 }

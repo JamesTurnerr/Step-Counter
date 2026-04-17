@@ -21,6 +21,8 @@ uint8_t currentLine = 0;
 
 void display_joystick_x(void);
 void display_joystick_y(void);
+static void print_screen(void);
+
 
 char buffer[30];
 
@@ -71,18 +73,21 @@ void display_current_steps(void)
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 	case PERCENT_STEPS:
-		snprintf(buffer, sizeof(buffer), "Percent Steps:\r\n");
+		snprintf(buffer, sizeof(buffer), "Goal Completion:\r\n");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-		uint32_t numerator = get_step_count()*100;
-		snprintf(buffer, sizeof(buffer), "%d%%\r\n", (uint16_t)(numerator/get_goal_count()));
+
+		uint32_t percentage = get_step_count()*100;
+		percentage /= get_goal_count();
+		if (percentage > 100) {
+			percentage = 100;
+		}
+		snprintf(buffer, sizeof(buffer), "%u%%\r\n", (uint16_t)percentage);
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 	}
-	ssd1306_SetCursor(0, 24);
-	snprintf(buffer, sizeof(buffer), "test mode %d\r\n", is_in_test_mode());
-	ssd1306_WriteString(buffer, Font_7x10, White);
-	ssd1306_UpdateScreen();
+
+	print_screen();
 }
 
 void display_goal_progress(void)
@@ -95,7 +100,7 @@ void display_goal_progress(void)
 	ssd1306_SetCursor(0, 12);
 	snprintf(buffer, sizeof(buffer), "%d/%d", get_step_count(), get_goal_count());
 	ssd1306_WriteString(buffer, Font_7x10, White);
-	ssd1306_UpdateScreen();
+	print_screen();
 }
 
 
@@ -109,7 +114,7 @@ void display_setting_goal(void)
 	ssd1306_SetCursor(0, 12);
 	snprintf(buffer, sizeof(buffer), "%d Confirm?", convert_pot_to_goal());
 	ssd1306_WriteString(buffer, Font_7x10, White);
-	ssd1306_UpdateScreen();
+	print_screen();
 
 }
 
@@ -140,5 +145,24 @@ void display_distance_travelled(void)
 
 
 	}
-	ssd1306_UpdateScreen();
+	print_screen();
 }
+
+static void print_screen(void)
+{
+
+	if (is_in_test_mode() == 1)
+	{
+		ssd1306_SetCursor(0, 45);
+		strcpy(buffer, "[TEST]");
+		ssd1306_WriteString(buffer, Font_7x10, White);
+
+	}
+
+	ssd1306_UpdateScreen();
+
+
+
+}
+
+

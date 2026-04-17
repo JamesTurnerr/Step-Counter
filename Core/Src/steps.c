@@ -71,7 +71,7 @@ uint16_t get_step_count(void)   // for lcd_screen display
 }
 
 
-// hmmmm do later
+
 
 
 
