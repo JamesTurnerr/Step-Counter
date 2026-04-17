@@ -120,6 +120,8 @@ static void float_conv(uint8_t len, uint8_t digits)
 		shift = 4 - len + 2;
         starting_zero = true;
 
+
+
 	} else {
 		dp_idx = len - 4;
 		shift = 1;
@@ -155,14 +157,36 @@ static void float_conv(uint8_t len, uint8_t digits)
 
 	if (starting_zero) {
 		number_buffer[0] = '0';
+
 	}
 
 
-	if (dp_idx == digits) {
-		number_buffer[dp_idx] = '\0';
-	} else {
-	    number_buffer[dp_idx] = '.';
+	number_buffer[dp_idx] = '.';
+	bool cleaning = true;
+	i = digits;
+
+	while (cleaning && (i > 0))
+	{
+		if (number_buffer[i] == '.' || number_buffer[i] == '0' || number_buffer[i] == '\0') {
+			number_buffer[i] = '\0';
+			if (number_buffer[i] == '.') {
+				cleaning = false;
+			}
+
+		} else {
+			cleaning = false;
+		}
+
+		i--;
 	}
+	number_buffer[BUFFER_LENGTH - 1] = '\0';
+
+
+
+
+
+
+
 }
 
 
@@ -172,12 +196,11 @@ char* get_distance_km(uint8_t digits)    // max DIGITS is 6.
 
     uint32_t whole_value = get_distance_m(); // km is +3 dp, so +4 considering meter conv. (+4 ALWAYS)
 
-    uint8_t len = snprintf(number_buffer, digits + 2, "%lu", whole_value);   // so max length is 5!!
+    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);   // so max length is 5!!
 
     float_conv(len, digits);
 
 
-    number_buffer[digits + 1] = '\0';  // the end of our string may get shifted out.
 
     return number_buffer;
 }
@@ -187,7 +210,7 @@ char* get_distance_yards(uint8_t digits)      // conv from meters!!, no decimal 
 {
 	uint32_t whole_value  = ((1000 * get_distance_m()) / 914) * 1000;  // +4 ASWELL.
 
-    uint8_t len = snprintf(number_buffer, digits + 2, "%lu", whole_value);
+    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);
 
     float_conv(len, digits);
 

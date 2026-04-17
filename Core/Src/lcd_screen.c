@@ -108,6 +108,7 @@ void display_setting_goal(void)
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_SetCursor(0, 12);
 	snprintf(buffer, sizeof(buffer), "%d Confirm?", convert_pot_to_goal());
+	ssd1306_WriteString(buffer, Font_7x10, White);
 	ssd1306_UpdateScreen();
 
 }

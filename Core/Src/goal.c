@@ -23,11 +23,6 @@ static uint16_t goal = 1000;  // default
 
 
 
-
-
-
-
-
 int16_t get_goal_count(void)
 {
 	return goal;
@@ -55,7 +50,7 @@ uint16_t convert_pot_to_goal()
 
 }
 
-uint16_t set_new_goal(void)
+void set_new_goal(void)
 
 {
 	goal = convert_pot_to_goal();
