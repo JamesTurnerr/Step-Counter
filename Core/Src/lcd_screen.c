@@ -131,7 +131,7 @@ void display_distance_travelled(void)
 		strcpy(buffer, "Distance Traveled:");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-		snprintf(buffer, sizeof(buffer), "%s Km", get_distance_km(6));
+		snprintf(buffer, sizeof(buffer), "%s Km", get_distance_km(5));
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 
@@ -139,7 +139,7 @@ void display_distance_travelled(void)
 		snprintf(buffer, sizeof(buffer), "Distance Traveled:");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-		snprintf(buffer, sizeof(buffer), "%s yards", get_distance_yards(3));
+		snprintf(buffer, sizeof(buffer), "%s yards", get_distance_yards(5));
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 

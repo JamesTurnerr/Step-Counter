@@ -133,7 +133,7 @@ static void float_conv(uint8_t len, uint8_t digits)
 			}
 
 		} while (i != end_idx);
-		boundrary_idx = start_idx + shift + 1;
+		boundrary_idx = digits + 1;
 
     } else {
     	boundrary_idx = dp_idx;
