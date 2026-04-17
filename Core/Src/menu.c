@@ -208,11 +208,15 @@ current_steps_state get_distance_travelled_state_state(void)
 void increase_steps_by_joystick(void)
 {
 	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
-	increase_test_mode_steps(joystick_y_percent_value*(joystick_y_percent_value/25)+1);
+	uint16_t goal = get_goal_count();
+
+	increase_test_mode_steps((goal * joystick_y_percent_value)/3200 +1);
 }
 
 void decrease_steps_by_joystick(void)
 {
 	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
-	decrease_test_mode_steps(joystick_y_percent_value*(joystick_y_percent_value/25)+1);
+	uint16_t goal = get_goal_count();
+
+	decrease_test_mode_steps((goal * joystick_y_percent_value)/3200 +1);
 }
