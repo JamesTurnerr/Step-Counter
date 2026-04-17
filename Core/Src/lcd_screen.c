@@ -50,7 +50,6 @@ void display_joystick_x(void)
 }
 void display_joystick_y(void)
 {
-
 	ssd1306_SetCursor(0, currentLine*12);
 	snprintf(buffer, sizeof(buffer), "%d%% %s\r\n", calculate_joystick_y_percent(), get_joystick_y_direction());
 	ssd1306_WriteString(buffer, Font_7x10, White);
@@ -100,9 +99,6 @@ void display_goal_progress(void)
 }
 
 
-
-
-
 void display_setting_goal(void)
 {
 	// use getters from goal.c
@@ -129,7 +125,7 @@ void display_distance_travelled(void)
 		strcpy(buffer, "Distance Traveled:");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-		snprintf(buffer, sizeof(buffer), "%s Km", get_distance_km());
+		snprintf(buffer, sizeof(buffer), "%s Km", get_distance_km(5));
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 
@@ -137,7 +133,7 @@ void display_distance_travelled(void)
 		snprintf(buffer, sizeof(buffer), "Distance Traveled:");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-		snprintf(buffer, sizeof(buffer), "%s yards", get_distance_yards());
+		snprintf(buffer, sizeof(buffer), "%s yards", get_distance_yards(5));
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 

@@ -15,7 +15,7 @@
 
 #define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
 
-static menu_display_type current_menu = DISTANCE_TRAVELLED;
+static menu_display_type current_menu = GOAL_PROGRESS;
 static int16_t joystickCentered = 1;    // must return to
 
 current_steps_state current_steps_state_state = NUMBER_STEPS;
