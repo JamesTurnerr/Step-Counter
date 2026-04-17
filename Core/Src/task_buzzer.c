@@ -50,6 +50,7 @@ void buzzer_updates(uint32_t ticks)
 {
     static uint32_t timestamp;
     static bool old_goal_gate = false;
+    static uint32_t completed_goal;
 
 	if (alert) {
 		if (ticks < (last_activity + TIMEOUT))
@@ -89,26 +90,34 @@ void buzzer_updates(uint32_t ticks)
 
 	}
 
-	if (!alert) {
+	if (!alert)
+	{
+
+	    buzzer_state = REST;
 
 
-		buzzer_state = REST;
+	    if (old_goal_gate == false)
+	    {
+		    if (get_step_count() >= get_goal_count())
+		    {
+			    completed_goal = get_goal_count();
+			    switch_buzzer();
+			    timestamp = ticks + ON_PERIOD;
+			    old_goal_gate = true;
+		    }
 
+	    } else {
+		    if (get_goal_count() != completed_goal)
+		    {
+			    old_goal_gate = false;
+		    }
+		    else if (get_step_count() < get_goal_count())  // for test mode.
+		    {
+		    	old_goal_gate = false;
+		    }
+	    }
 
-		if (get_step_count() >= get_goal_count())
-		{
-		   if (old_goal_gate == false) {
-
-		       switch_buzzer();
-		       timestamp = ticks + ON_PERIOD;
-		       old_goal_gate = true;
-		   }
-		} else {
-
-			old_goal_gate = false;
-		}
-
-	}
+  	}
 
 
 }
