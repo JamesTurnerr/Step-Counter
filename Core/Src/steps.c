@@ -7,9 +7,9 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <task_buzzer.h>
 
 #include "steps.h"
-#include "haptic_feedback.h"
 #include "goal.h"
 
 
@@ -73,18 +73,7 @@ uint16_t get_step_count(void)   // for lcd_screen display
 
 // hmmmm do later
 
-void check_goal_achieved(void)
-{
 
-	if (step_count >= get_goal_count())
-	{
-		turn_on_haptic_feedback();
-	}
-	else
-	{
-		turn_off_haptic_feedback();
-	}
-}
 
 
 

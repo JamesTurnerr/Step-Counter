@@ -14,8 +14,8 @@
 #define MAX_GOAL 15000
 #define QUANT_STEP 50                  // keep as nice number for even quantizing
 #define POT_ADC_RANGE 4008
-#define STEP_RANGE MAX_GOAL - 500
-#define QUANT_LEVELS_COUNT STEP_RANGE/QUANT_STEP
+#define STEP_RANGE (MAX_GOAL - 500)
+#define QUANT_LEVELS_COUNT (STEP_RANGE/QUANT_STEP)
 
 static uint32_t quant;  // larger for arithmetic, intermediate value is  <= ~ 405,000
 static uint16_t goal = 1000;  // default
@@ -34,8 +34,12 @@ uint16_t convert_pot_to_goal()
 
 	uint16_t pot_reading = get_pot();
 
+	if (pot_reading < 86) {
+		pot_reading = 86;
+	}
 	// use special rounding trick for the quantisation level
-	quant = 2*QUANT_LEVELS_COUNT*(pot_reading - 87) + POT_ADC_RANGE;
+	quant = 2*QUANT_LEVELS_COUNT*(pot_reading - 86) + POT_ADC_RANGE;
+
 	quant /= 2*POT_ADC_RANGE;
 
     uint16_t new_goal = quant * QUANT_STEP + 500;
