@@ -93,6 +93,11 @@ static void float_conv(uint8_t len, uint8_t digits)
 	uint8_t i;
 
 	uint8_t start_idx;
+
+	uint8_t boundrary_idx;
+
+
+
 	if (len > digits) {
 		start_idx = digits - 1;
 	} else {
@@ -128,10 +133,24 @@ static void float_conv(uint8_t len, uint8_t digits)
 			}
 
 		} while (i != end_idx);
+		boundrary_idx = start_idx + shift + 1;
+
+    } else {
+    	boundrary_idx = dp_idx;
+
+    	// to remove extra sig-figs
+    	//uint8_t difference = end_idx - start_idx - 1;
+    	//while (difference > 0)
+		//{
+    	//	i = boundrary_idx - difference;
+    	//	number_buffer[i] = '0';
+    	//	difference--;
+		//}
+
     }
 
 	// use this for 0 padding on right
-	for (i = start_idx + shift + 1; i < (BUFFER_LENGTH - 1) ; i++)
+	for (i = boundrary_idx; i < (BUFFER_LENGTH - 1) ; i++)
 	{
 		number_buffer[i] = '0';
 
@@ -146,34 +165,35 @@ static void float_conv(uint8_t len, uint8_t digits)
 
 	if (starting_zero) {
 		number_buffer[0] = '0';
-
+		for (i = (dp_idx + 1); i < shift; i++)
+		{
+			number_buffer[i] = '0';
+		}
 	}
+
+
 
 
 	number_buffer[dp_idx] = '.';
 	bool cleaning = true;
-	i = digits;
+		i = MAX_DIGITS;
 
-	while (cleaning && (i > 0))
-	{
-		if (number_buffer[i] == '.' || number_buffer[i] == '0' || number_buffer[i] == '\0') {
-			number_buffer[i] = '\0';
-			if (number_buffer[i] == '.') {
+		while (cleaning && (i > 0))
+		{
+			if (number_buffer[i] == '.' || number_buffer[i] == '0' || number_buffer[i] == '\0') {
+
+				if (number_buffer[i] == '.') {
+					cleaning = false;
+				}
+				number_buffer[i] = '\0';
+
+			} else {
 				cleaning = false;
 			}
 
-		} else {
-			cleaning = false;
+			i--;
 		}
-
-		i--;
-	}
 	number_buffer[BUFFER_LENGTH - 1] = '\0';
-
-
-
-
-
 
 
 }
@@ -203,7 +223,6 @@ char* get_distance_yards(uint8_t digits)      // conv from meters!!, no decimal 
 
     float_conv(len, digits);
 
-    number_buffer[digits + 1] = '\0';  // the end of our string may get shifted out.
 
     return number_buffer;
 }
