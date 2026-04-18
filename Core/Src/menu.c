@@ -14,7 +14,11 @@
 #include "goal.h"
 #include "task_buzzer.h"
 
-#define JOYSTICK_THRESHOLD 70 //how far in % the joystick needs to be moved to go to the next menu screen
+//how far in % the joystick needs to be moved to go to the next menu screen
+#define JOYSTICK_THRESHOLD 70
+//for test mode step increase rate
+#define MAX_SECONDS 4
+#define TASK_RATE_PRESCALER 8  // task frequency in app.c
 
 //forward declarations
 void menu_left(void);
@@ -133,8 +137,24 @@ void toggle_units(void)
 	}
 }
 
-// getters
+void increase_steps_by_joystick(void)
+{
+	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
+	uint16_t goal = get_goal_count();
 
+	increase_test_mode_steps((goal * joystick_y_percent_value)/(MAX_SECONDS*TASK_RATE_PRESCALER*100) +1);
+}
+
+void decrease_steps_by_joystick(void)
+{
+	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
+	uint16_t goal = get_goal_count();
+
+	decrease_test_mode_steps((goal * joystick_y_percent_value)/(MAX_SECONDS*TASK_RATE_PRESCALER*100) +1);
+}
+
+
+// getters
 menu_display_type get_current_menu(void)
 {
 	return current_menu;
@@ -150,21 +170,4 @@ current_steps_state get_current_steps_state_state(void)
 current_steps_state get_distance_travelled_state_state(void)
 {
 	return distance_travelled_state_state;
-}
-
-
-void increase_steps_by_joystick(void)
-{
-	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
-	uint16_t goal = get_goal_count();
-
-	increase_test_mode_steps((goal * joystick_y_percent_value)/3200 +1);
-}
-
-void decrease_steps_by_joystick(void)
-{
-	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
-	uint16_t goal = get_goal_count();
-
-	decrease_test_mode_steps((goal * joystick_y_percent_value)/3200 +1);
 }

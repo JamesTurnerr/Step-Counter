@@ -12,7 +12,6 @@
 #include "task_buzzer.h"
 #include "test_mode.h"
 #include "pwm.h"
-
 #include "menu.h"
 #include "buttons.h"
 
@@ -31,14 +30,12 @@
 #define TASK_BUZZER_FREQUENCY_HZ 20
 #define TASK_BUZZER_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BUZZER_FREQUENCY_HZ)
 
-
 static uint32_t taskBlinkyNextRun = 0;
 static uint32_t taskButtonsNextRun = 0;
 static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
 static uint32_t testModeDoubleTapNextRun = 0;
 static uint32_t taskBuzzerNextRun = 0;
-
 
 
 int app_main()
