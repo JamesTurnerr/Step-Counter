@@ -13,36 +13,25 @@ joystick_direction joystick_x_dir = JOYSTICK_REST;
 joystick_direction joystick_y_dir = JOYSTICK_REST;
 
 
-
-
-
-
-
 void adc_update(void)
 {
-
-	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);  // start in continuous mode.
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);  // update the 3 ADC readings
 }
 
+// getter functions
 
 uint16_t get_joystick_x()
 {
-
 	return raw_adc[2];
 }
-
 uint16_t get_joystick_y()
 {
-
 	return raw_adc[1];
 }
 uint16_t get_pot()
 {
-
 	return raw_adc[0];
-
 }
-
 joystick_direction get_joystick_x_direction_enum(void)
 {
 	return joystick_x_dir;
@@ -51,6 +40,7 @@ joystick_direction get_joystick_y_direction_enum(void)
 {
 	return joystick_y_dir;
 }
+
 
 char* get_joystick_x_direction()
 {

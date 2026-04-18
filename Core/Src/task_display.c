@@ -9,7 +9,6 @@
 #include "task_display.h"
 #include "menu.h"
 
-
 void display_menu(void)
 {
 	switch (get_current_menu())

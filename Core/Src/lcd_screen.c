@@ -8,6 +8,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "lcd_screen.h"
 #include "joystick.h"
@@ -16,32 +17,22 @@
 #include "menu.h"
 #include "goal.h"
 
+#include "ssd1306.h"
+#include "ssd1306_conf.h"
+#include "ssd1306_fonts.h"
 
-uint8_t currentLine = 0;
 
-void display_joystick_x(void);
-void display_joystick_y(void);
+// forward declaration
 static void print_screen(void);
 
+static uint8_t currentLine = 0;
+static char buffer[30];
 
-char buffer[30];
 
 void display_init(void)
 {
 	ssd1306_Init();
 }
-
-
-// not used currently
-void display_joystick_coords(void)
-{
-	ssd1306_Fill(Black);
-	currentLine = 0;
-	display_joystick_x();
-	display_joystick_y();
-	ssd1306_UpdateScreen();
-}
-
 
 void display_joystick_x(void)
 {
@@ -60,7 +51,6 @@ void display_joystick_y(void)
 
 void display_current_steps(void)
 {
-
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
 	switch(get_current_steps_state_state())
@@ -86,13 +76,11 @@ void display_current_steps(void)
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
 	}
-
 	print_screen();
 }
 
 void display_goal_progress(void)
 {
-
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
 	snprintf(buffer, sizeof(buffer), "Goal Progress:");
@@ -102,7 +90,6 @@ void display_goal_progress(void)
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	print_screen();
 }
-
 
 void display_setting_goal(void)
 {
@@ -115,14 +102,10 @@ void display_setting_goal(void)
 	snprintf(buffer, sizeof(buffer), "%d Confirm?", convert_pot_to_goal());
 	ssd1306_WriteString(buffer, Font_7x10, White);
 	print_screen();
-
 }
-
-
 
 void display_distance_travelled(void)
 {
-
 	ssd1306_Fill(Black);
 	ssd1306_SetCursor(0, 0);
 	switch (get_distance_travelled_state_state())
@@ -142,15 +125,12 @@ void display_distance_travelled(void)
 		snprintf(buffer, sizeof(buffer), "%s yards", get_distance_yards(5));
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		break;
-
-
 	}
 	print_screen();
 }
 
 static void print_screen(void)
 {
-
 	if (is_in_test_mode() == 1)
 	{
 		ssd1306_SetCursor(0, 45);
@@ -158,11 +138,16 @@ static void print_screen(void)
 		ssd1306_WriteString(buffer, Font_7x10, White);
 
 	}
-
 	ssd1306_UpdateScreen();
-
-
-
 }
 
+// not used, but in header
+void display_joystick_coords(void)
+{
+	ssd1306_Fill(Black);
+	currentLine = 0;
+	display_joystick_x();
+	display_joystick_y();
+	ssd1306_UpdateScreen();
+}
 

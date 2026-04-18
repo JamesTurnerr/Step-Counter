@@ -7,50 +7,36 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdbool.h>
-#include <task_buzzer.h>
 
+#include "task_buzzer.h"
 #include "steps.h"
 #include "goal.h"
-
 
 #define MAX_DIGITS 6
 #define BUFFER_LENGTH (MAX_DIGITS + 2)
 
+// forward declarations
+static void float_conv(uint8_t, uint8_t);
+static uint32_t get_distance_meters_whole(void);
+
 static int16_t step_count = 0;
-
 static char number_buffer[BUFFER_LENGTH];
-
-
 
 void increase_steps(int32_t count)
 {
 	step_count += count;
 }
 
-
 void increase_test_mode_steps(int32_t count)
 {
 	uint16_t goal = get_goal_count();
-	if (step_count <  goal - 10)
+	if (step_count + count > goal - 10)
 	{
-
-
-		if (step_count + count > goal - 10)
-		{
-			step_count = goal - 10;
-		}
-		else
-		{
-			increase_steps(count);
-		}
-
+	    step_count = goal - 10;
+	} else {
+		step_count += count;
 	}
-
-
 }
-
-
-
 
 void decrease_test_mode_steps(int32_t count)
 {
@@ -62,28 +48,36 @@ void decrease_test_mode_steps(int32_t count)
 	{
 		step_count = 0;
 	}
-
 }
 
-uint16_t get_step_count(void)   // for lcd_screen display
+// getters
+
+uint16_t get_step_count(void)
 {
 	return step_count;
 }
-
-
-
-
-
-
-
-
-static uint32_t get_distance_m(void)     // a bit longer for this one
+char* get_distance_km(uint8_t digits) // max DIGITS is 6.
 {
-    return 8 * step_count; // infer +1 (decimal places)
-//step count once finished debugging.
+    uint32_t whole_value = get_distance_meters_whole(); // km is +3 dp, so +4 considering meter conv. (+4 ALWAYS)
+    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);   // so max length is 5!!
 
+    float_conv(len, digits);
+    return number_buffer;
+}
+char* get_distance_yards(uint8_t digits) // max digits is 6
+{
+	uint32_t whole_value  = ((1000 * get_distance_meters_whole()) / 914) * 1000;  // +4 ASWELL.
+    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);
+
+    float_conv(len, digits);
+    return number_buffer;
 }
 
+
+static uint32_t get_distance_meters_whole(void)
+{
+    return 8 * step_count;
+}
 
 static void float_conv(uint8_t len, uint8_t digits)
 {
@@ -91,12 +85,9 @@ static void float_conv(uint8_t len, uint8_t digits)
 	uint8_t shift;
 	uint8_t end_idx = 0;
 	uint8_t i;
-
 	uint8_t start_idx;
-
-	uint8_t boundrary_idx;
-
-
+	uint8_t boundary_idx;
+	bool starting_zero = false;
 
 	if (len > digits) {
 		start_idx = digits - 1;
@@ -104,24 +95,15 @@ static void float_conv(uint8_t len, uint8_t digits)
 	    start_idx = len - 1;
 	}
 
-
-	bool starting_zero = false;
-
-
-	if ((len - 4) < 1)
-	{
-		dp_idx = 1;   // basically locking it, so we refer to increasing shift count
+	if ((len - 4) < 1) {
+		dp_idx = 1;   // basically locking it, so we refer to increasing shift count rather than DP position
 		shift = 4 - len + 2;
         starting_zero = true;
-
-
-
 	} else {
-		dp_idx = len - 4;
+		dp_idx = len - 4;  // standard - move dp_idx 4 places left.
 		shift = 1;
 		end_idx = dp_idx;
 	}
-
 
     if (start_idx >= end_idx)
     {
@@ -133,36 +115,29 @@ static void float_conv(uint8_t len, uint8_t digits)
 			}
 
 		} while (i != end_idx);
-		boundrary_idx = digits + 1;
+		boundary_idx = digits + 1;
 
     } else {
-    	boundrary_idx = dp_idx;
+    	boundary_idx = dp_idx;   // DONT restrict to digits + 1, like above
 
-    	// to remove extra sig-figs
+    	// to remove extra sig-figs if present AKA make them zero - 8859 -> 8850
+
     	//uint8_t difference = end_idx - start_idx - 1;
     	//while (difference > 0)
 		//{
-    	//	i = boundrary_idx - difference;
+    	//	i = boundary_idx - difference;
     	//	number_buffer[i] = '0';
     	//	difference--;
 		//}
-
     }
 
-	// use this for 0 padding on right
-	for (i = boundrary_idx; i < (BUFFER_LENGTH - 1) ; i++)
+	// 0's get cleaned off, so the boundary and beyond
+	for (i = boundary_idx; i < (BUFFER_LENGTH - 1) ; i++)
 	{
 		number_buffer[i] = '0';
-
 	}
 
-	// use this for no padding.
-	//if (len + shift < ((shift > 0) ? digits + 1 : digits))
-	//{
-	//	number_buffer[len + shift] = '\0';
-	//}
-
-
+	//set the 0.   and add internal 0's
 	if (starting_zero) {
 		number_buffer[0] = '0';
 		for (i = (dp_idx + 1); i < shift; i++)
@@ -171,19 +146,17 @@ static void float_conv(uint8_t len, uint8_t digits)
 		}
 	}
 
-
-
-
+	// add decimal point, then clean
 	number_buffer[dp_idx] = '.';
 	bool cleaning = true;
 		i = MAX_DIGITS;
 
 		while (cleaning && (i > 0))
-		{
+		{                                      // from padding          // from small lengths
 			if (number_buffer[i] == '.' || number_buffer[i] == '0' || number_buffer[i] == '\0') {
 
 				if (number_buffer[i] == '.') {
-					cleaning = false;
+					cleaning = false;    // don't clean into whole part
 				}
 				number_buffer[i] = '\0';
 
@@ -193,36 +166,7 @@ static void float_conv(uint8_t len, uint8_t digits)
 
 			i--;
 		}
-	number_buffer[BUFFER_LENGTH - 1] = '\0';
-
-
+	number_buffer[BUFFER_LENGTH - 1] = '\0';   // could get shifted out, so ensure replacement
 }
 
 
-
-char* get_distance_km(uint8_t digits)    // max DIGITS is 6.
-{
-
-    uint32_t whole_value = get_distance_m(); // km is +3 dp, so +4 considering meter conv. (+4 ALWAYS)
-
-    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);   // so max length is 5!!
-
-    float_conv(len, digits);
-
-
-
-    return number_buffer;
-}
-
-
-char* get_distance_yards(uint8_t digits)      // conv from meters!!, no decimal place, 5 digits - 6 long with \0
-{
-	uint32_t whole_value  = ((1000 * get_distance_m()) / 914) * 1000;  // +4 ASWELL.
-
-    uint8_t len = snprintf(number_buffer, BUFFER_LENGTH, "%lu", whole_value);
-
-    float_conv(len, digits);
-
-
-    return number_buffer;
-}

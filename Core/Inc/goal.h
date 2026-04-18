@@ -12,7 +12,7 @@
 
 uint16_t convert_pot_to_goal(void);
 void set_new_goal(void);
-int16_t get_goal_count(void);
+uint16_t get_goal_count(void);
 
 
 #endif /* INC_GOAL_H_ */

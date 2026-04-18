@@ -10,16 +10,14 @@
 
 #include <stdint.h>
 
-
-
+// getters
+uint16_t get_step_count(void);
+char* get_distance_yards(uint8_t);
+char* get_distance_km(uint8_t);
 
 void increase_steps(int32_t);
 void increase_test_mode_steps(int32_t);
-
 void decrease_test_mode_steps(int32_t);
-uint16_t get_step_count(void);
 void check_goal_achieved(void);
-char* get_distance_yards(uint8_t);
-char* get_distance_km(uint8_t);
 
 #endif /* INC_STEPS_H_ */

@@ -73,16 +73,10 @@ int app_main()
 
 			taskButtonsNextRun += TASK_BUTTONS_PERIOD_TICKS;
 		}
-
-
-
-
-
-
 		if (ticks > taskDisplayNextRun)
 		{
 			//display_joystick_coords();
-			adc_update();
+			adc_update();                   // running the ADC update in this task also
 			menu_update(ticks);
 			display_menu();
 			taskDisplayNextRun += TASK_DISPLAY_PERIOD_TICKS;
@@ -96,8 +90,6 @@ int app_main()
 		{
 			check_test_mode_double_tap();
 			testModeDoubleTapNextRun += TEST_MODE_DOUBLE_TAP_PERIOD_TICKS;
-
-
 		}
 
 		if (ticks > taskBuzzerNextRun)
@@ -109,8 +101,6 @@ int app_main()
 		//----------------------------------------------------------
 	}
 }
-
-
 
 
 

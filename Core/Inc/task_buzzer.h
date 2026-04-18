@@ -10,8 +10,6 @@
 
 #include "gpio.h"
 
-
-
 typedef enum
 {
 
@@ -21,11 +19,7 @@ typedef enum
 
 } buzzerState_t;
 
-
-
 void register_activity(uint32_t);
 void buzzer_updates(uint32_t);
-
-
 
 #endif /* INC_TASK_BUZZER_H_ */

@@ -16,56 +16,45 @@
 #include "task_buzzer.h"
 #include "pwm.h"
 
-
 #define JOYSTICK_PRESS_TICKS 1000
-
-
 
 void execute_task_buttons(uint32_t ticks)
 {
-
-    // for the joystick press timing.
-
 	static uint32_t check_time;
 	buttonState_t button_state;
 	buttons_update();
-
 
 	for (int i = 0; i < NUM_BUTTONS; i++)
 	{
 		button_state = buttons_checkButton(i);
 
+		// need to isolate this button since we care about its release
 		if (i == 4)
 		{
 			switch (button_state)
 			{
 					case PUSHED:
-						check_time = ticks + JOYSTICK_PRESS_TICKS;
 						register_activity(ticks);
+						check_time = ticks + JOYSTICK_PRESS_TICKS; // timestamp for 1 second later
 						break;
 
 					case RELEASED:
 
-						if (ticks > check_time)
+						if (ticks > check_time) // check duration
 						{
-
 							new_set_goal_pushed();
-
 						}
 						else
 						{
-
 							revert_set_goal_pushed();
-
 						}
 						break;
 
 					default:
 						NULL;
 			}
-
 		}
-		else if (button_state == PUSHED) // split this
+		else if (button_state == PUSHED)
 		{
 			register_activity(ticks);
 
@@ -97,10 +86,6 @@ void execute_task_buttons(uint32_t ticks)
 			}
 		}
 	}
-
-
-
-
 
 }
 
