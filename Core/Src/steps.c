@@ -30,12 +30,16 @@ void increase_steps(int32_t count)
 void increase_test_mode_steps(int32_t count)
 {
 	uint16_t goal = get_goal_count();
-	if (step_count + count > goal - 10)
+
+	if (step_count < goal - 10)
 	{
-	    step_count = goal - 10;
-	} else {
-		step_count += count;
-	}
+		if (step_count + count > goal - 10)
+		{
+			step_count = goal - 10;
+		} else {
+			step_count += count;
+		}
+    }
 }
 
 void decrease_test_mode_steps(int32_t count)
