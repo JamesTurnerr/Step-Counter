@@ -5,31 +5,33 @@
  *      Author: james
  */
 
-#include "task_joystick.h"
+#include "joystick.h"
+#include <stdbool.h>
 
-uint16_t raw_adc[2];
+uint16_t raw_adc[3];
 joystick_direction joystick_x_dir = JOYSTICK_REST;
 joystick_direction joystick_y_dir = JOYSTICK_REST;
 
-void update_joystick(void);
 
-void update_joystick(void)
+void adc_update(void)
 {
-	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 2);
+	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)raw_adc, 3);  // update the 3 ADC readings
 }
+
+// getter functions
 
 uint16_t get_joystick_x()
 {
-	update_joystick();
-	return raw_adc[1];
+	return raw_adc[2];
 }
-
 uint16_t get_joystick_y()
 {
-	update_joystick();
+	return raw_adc[1];
+}
+uint16_t get_pot()
+{
 	return raw_adc[0];
 }
-
 joystick_direction get_joystick_x_direction_enum(void)
 {
 	return joystick_x_dir;
@@ -38,6 +40,7 @@ joystick_direction get_joystick_y_direction_enum(void)
 {
 	return joystick_y_dir;
 }
+
 
 char* get_joystick_x_direction()
 {
@@ -182,3 +185,6 @@ uint16_t calculate_joystick_y_percent()
 		}
 	}
 }
+
+
+

@@ -8,10 +8,10 @@
 #ifndef INC_UART_OUTPUT_H_
 #define INC_UART_OUTPUT_H_
 
+#include <joystick.h>
 #include <stdio.h>
 #include "usart.h"
 #include <stdbool.h>
-#include "task_joystick.h"
 
 int __io_putchar(int ch);
 void toggle_serial_debugging(void);

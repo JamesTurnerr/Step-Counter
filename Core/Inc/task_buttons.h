@@ -8,13 +8,10 @@
 #ifndef INC_TASK_BUTTONS_H_
 #define INC_TASK_BUTTONS_H_
 
-#include "buttons.h"
-#include "pwm.h"
-#include "task_display.h"
-#include "uart_output.h"
-#include "rgb.h"
+#include <stdint.h>
+#include <stdbool.h>
 
-void execute_task_buttons(void);
+void execute_task_buttons(uint32_t);
 
 #endif /* INC_TASK_BUTTONS_H_ */
 
