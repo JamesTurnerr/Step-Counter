@@ -55,17 +55,22 @@ void menu_update(uint32_t ticks)
 	}
 
 	// for joystick up/down
-	if (calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD && joystickCentered == 1)
+
+
+	if (is_in_test_mode() == 1) {
+		if (get_joystick_y_direction_enum() == JOYSTICK_UP) {
+			increase_steps_by_joystick();
+		}
+		else if (get_joystick_y_direction_enum() == JOYSTICK_DOWN)
+		{
+			decrease_steps_by_joystick();
+		}
+	}
+	else if (joystickCentered == 1 && calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD)
 	{
 		register_activity(ticks);
-		if (is_in_test_mode() == 1) {
-			if (get_joystick_y_direction_enum() == JOYSTICK_UP) {
-				increase_steps_by_joystick();
-			} else {
-				decrease_steps_by_joystick();
-			}
-		}
-		else if (get_joystick_y_direction_enum() == JOYSTICK_UP) {
+		if (get_joystick_y_direction_enum() == JOYSTICK_UP)
+		{
 			toggle_units();
 		}
 	}
@@ -142,7 +147,11 @@ void increase_steps_by_joystick(void)
 	uint16_t joystick_y_percent_value = calculate_joystick_y_percent();
 	uint16_t goal = get_goal_count();
 
-	increase_test_mode_steps((goal * joystick_y_percent_value)/(MAX_SECONDS*TASK_RATE_PRESCALER*100) +1);
+	if (joystick_y_percent_value < 10) {
+		increase_test_mode_steps(1);         //
+	} else {
+		increase_test_mode_steps((goal * joystick_y_percent_value)/(MAX_SECONDS*TASK_RATE_PRESCALER*100));
+	}
 }
 
 void decrease_steps_by_joystick(void)
