@@ -14,6 +14,7 @@
 #include "pwm.h"
 #include "menu.h"
 #include "buttons.h"
+#include "read_acceleration.h"
 
 
 #define TICK_FREQUENCY_HZ 1000
@@ -52,6 +53,7 @@ int app_main()
 	rgb_colour_on(RGB_GREEN);
 	buttons_init();
 	display_init();
+	enable_accelerometer();
 
 
 	while(1)
@@ -80,7 +82,10 @@ int app_main()
 		}
 		if (ticks > uartOutputNextRun)
 		{
-			send_serial_debug_message();
+			//send_serial_debug_message();
+			usart_output_uint16(read_acc_x());
+			usart_output_uint16(read_acc_y());
+			usart_output_uint16(read_acc_z());
 			uartOutputNextRun += UART_OUTPUT_PERIOD_TICKS;
 		}
 		if (ticks > testModeDoubleTapNextRun)

@@ -16,5 +16,6 @@
 int __io_putchar(int ch);
 void toggle_serial_debugging(void);
 void send_serial_debug_message(void);
+void usart_output_uint16(int16_t value);
 
 #endif /* INC_UART_OUTPUT_H_ */
