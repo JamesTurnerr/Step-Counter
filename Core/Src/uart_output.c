@@ -33,9 +33,10 @@ void send_serial_debug_message(void)
 	}
 }
 
-void usart_output_uint16(int16_t value)
+void usart_output_int16(int16_t value)
 {
 	char buffer[30];
 	snprintf(buffer, sizeof(buffer), "%d\r\n", value);
 	printf(buffer);
 }
+

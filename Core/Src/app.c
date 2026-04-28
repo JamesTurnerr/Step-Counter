@@ -15,6 +15,7 @@
 #include "menu.h"
 #include "buttons.h"
 #include "read_acceleration.h"
+#include "accelerometer_filter.h"
 
 
 #define TICK_FREQUENCY_HZ 1000
@@ -30,6 +31,8 @@
 #define TEST_MODE_DOUBLE_TAP_PERIOD_TICKS (TICK_FREQUENCY_HZ/TEST_MODE_DOUBLE_TAP_FREQUENCY_HZ)
 #define TASK_BUZZER_FREQUENCY_HZ 20
 #define TASK_BUZZER_PERIOD_TICKS (TICK_FREQUENCY_HZ/TASK_BUZZER_FREQUENCY_HZ)
+#define ACCELEROMETER_FREQUENCY_HZ 100
+#define ACCELEROMETER_PERIOD_TICKS (TICK_FREQUENCY_HZ/ACCELEROMETER_FREQUENCY_HZ)
 
 static uint32_t taskBlinkyNextRun = 0;
 static uint32_t taskButtonsNextRun = 0;
@@ -37,6 +40,7 @@ static uint32_t taskDisplayNextRun = 0;
 static uint32_t uartOutputNextRun = 0;
 static uint32_t testModeDoubleTapNextRun = 0;
 static uint32_t taskBuzzerNextRun = 0;
+static uint32_t accelerometerNextRun = 0;
 
 
 int app_main()
@@ -46,8 +50,11 @@ int app_main()
 	taskDisplayNextRun = HAL_GetTick() + TASK_DISPLAY_PERIOD_TICKS;
 	uartOutputNextRun = HAL_GetTick() + UART_OUTPUT_PERIOD_TICKS;
 	taskBuzzerNextRun = HAL_GetTick() + TASK_BUZZER_PERIOD_TICKS;
+	accelerometerNextRun = HAL_GetTick() + ACCELEROMETER_PERIOD_TICKS;
 
-
+	struct fir_filter_data fir_filter_data_x = {{0}, 0};
+	struct fir_filter_data fir_filter_data_y = {{0}, 0};
+	struct fir_filter_data fir_filter_data_z = {{0}, 0};
 
 	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
 	rgb_colour_on(RGB_GREEN);
@@ -83,9 +90,6 @@ int app_main()
 		if (ticks > uartOutputNextRun)
 		{
 			//send_serial_debug_message();
-			usart_output_uint16(read_acc_x());
-			usart_output_uint16(read_acc_y());
-			usart_output_uint16(read_acc_z());
 			uartOutputNextRun += UART_OUTPUT_PERIOD_TICKS;
 		}
 		if (ticks > testModeDoubleTapNextRun)
@@ -100,6 +104,15 @@ int app_main()
 			taskBuzzerNextRun += TASK_BUZZER_PERIOD_TICKS;
 		}
 
+		if (ticks > accelerometerNextRun)
+		{
+			int16_t acc_x = fir_filter(read_acc_x(), &fir_filter_data_x);
+			int16_t acc_y = fir_filter(read_acc_y(), &fir_filter_data_y);
+			int16_t acc_z = fir_filter(read_acc_z(), &fir_filter_data_z);
+			usart_output_int16((int16_t)sqrt(acc_x * acc_x + acc_y * acc_y + acc_z * acc_z));
+			accelerometerNextRun += ACCELEROMETER_PERIOD_TICKS;
+		}
+
 		//----------------------------------------------------------
 	}
 }
@@ -110,3 +123,4 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
 
 }
+
