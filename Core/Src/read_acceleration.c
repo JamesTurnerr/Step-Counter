@@ -21,6 +21,8 @@ int16_t previous_z = 0;
 void enable_accelerometer(void)
 {
 	imu_lsm6ds_write_byte(CTRL1_XL, CTRL1_XL_HIGH_PERFORMANCE);
+	imu_lsm6ds_write_byte(CTRL10_C, ENABLE_PEDOMETER);
+
 }
 
 int16_t read_acc_x(void)
@@ -51,4 +53,12 @@ int16_t read_acc_z(void)
 	acc_z = (ALPHA * acc_z) + ((1 - ALPHA) * previous_z);
 	previous_z = acc_z;
 	return acc_z;
+}
+
+int16_t read_step_count(void)
+{
+	uint8_t step_count_low = imu_lsm6ds_read_byte(STEP_COUNTER_L);
+	uint8_t step_count_high = imu_lsm6ds_read_byte(STEP_COUNTER_H);
+	int16_t step_count = ((int16_t)((step_count_high << 8) | step_count_low));
+	return step_count;
 }

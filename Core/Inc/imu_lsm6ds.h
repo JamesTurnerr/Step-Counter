@@ -12,16 +12,20 @@
 
 typedef enum {
 	CTRL1_XL = 0x10,
+	CTRL10_C = 0x19,
 	OUTX_L_XL = 0x28,
 	OUTX_H_XL,
 	OUTY_L_XL,
 	OUTY_H_XL,
 	OUTZ_L_XL,
 	OUTZ_H_XL,
+	STEP_COUNTER_L = 0x4B,
+	STEP_COUNTER_H,
 } imu_register_t;
 
 // Standard options
 #define CTRL1_XL_HIGH_PERFORMANCE 0xA0U
+#define ENABLE_PEDOMETER 0x16U//0b00010110
 
 void imu_lsm6ds_write_byte(imu_register_t register_address, uint8_t value);
 

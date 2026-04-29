@@ -40,3 +40,10 @@ void usart_output_int16(int16_t value)
 	printf(buffer);
 }
 
+void usart_output_uint16(uint16_t value)
+{
+	char buffer[30];
+	snprintf(buffer, sizeof(buffer), "%d\r\n", value);
+	printf(buffer);
+}
+

@@ -109,7 +109,9 @@ int app_main()
 			int16_t acc_x = fir_filter(read_acc_x(), &fir_filter_data_x);
 			int16_t acc_y = fir_filter(read_acc_y(), &fir_filter_data_y);
 			int16_t acc_z = fir_filter(read_acc_z(), &fir_filter_data_z);
-			usart_output_int16((int16_t)sqrt(acc_x * acc_x + acc_y * acc_y + acc_z * acc_z));
+			uint16_t step_count = read_step_count();
+			//usart_output_int16((int16_t)sqrt(acc_x * acc_x + acc_y * acc_y + acc_z * acc_z));
+			usart_output_uint16(step_count);
 			accelerometerNextRun += ACCELEROMETER_PERIOD_TICKS;
 		}
 
