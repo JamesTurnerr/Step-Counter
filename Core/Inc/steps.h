@@ -16,6 +16,7 @@ char* get_distance_yards(uint8_t);
 char* get_distance_km(uint8_t);
 
 void increase_steps(int32_t);
+void set_step_count(uint16_t count);
 void increase_test_mode_steps(int32_t);
 void decrease_test_mode_steps(int32_t);
 void check_goal_achieved(void);

@@ -124,7 +124,11 @@ void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
 {
 	if (GPIO_Pin & GPIO_PIN_10)
 	{
-		increase_steps(1);
+		uint16_t step_count = read_step_count();
+		if (step_count != 0)
+		{
+			set_step_count(step_count);
+		}
 	}
 }
 

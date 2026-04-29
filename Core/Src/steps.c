@@ -27,6 +27,11 @@ void increase_steps(int32_t count)
 	step_count += count;
 }
 
+void set_step_count(uint16_t count)
+{
+	step_count = count;
+}
+
 void increase_test_mode_steps(int32_t count)
 {
 	uint16_t goal = get_goal_count();
