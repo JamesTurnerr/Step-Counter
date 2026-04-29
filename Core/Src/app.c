@@ -16,6 +16,7 @@
 #include "buttons.h"
 #include "read_acceleration.h"
 #include "accelerometer_filter.h"
+#include "steps.h"
 
 
 #define TICK_FREQUENCY_HZ 1000
@@ -119,7 +120,13 @@ int app_main()
 	}
 }
 
-
+void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
+{
+	if (GPIO_Pin & GPIO_PIN_10)
+	{
+		increase_steps(1);
+	}
+}
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {

@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 typedef enum {
+	INT1_CTRL = 0x0D,
 	CTRL1_XL = 0x10,
 	CTRL10_C = 0x19,
 	OUTX_L_XL = 0x28,
@@ -25,7 +26,8 @@ typedef enum {
 
 // Standard options
 #define CTRL1_XL_HIGH_PERFORMANCE 0xA0U
-#define ENABLE_PEDOMETER 0x16U//0b00010110
+#define ENABLE_PEDOMETER 0x16U				//0b00010110
+#define INT1_STEP_DETECTOR_ENABLE 0x80		//0b10000000
 
 void imu_lsm6ds_write_byte(imu_register_t register_address, uint8_t value);
 

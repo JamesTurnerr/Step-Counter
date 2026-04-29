@@ -22,6 +22,7 @@ void enable_accelerometer(void)
 {
 	imu_lsm6ds_write_byte(CTRL1_XL, CTRL1_XL_HIGH_PERFORMANCE);
 	imu_lsm6ds_write_byte(CTRL10_C, ENABLE_PEDOMETER);
+	imu_lsm6ds_write_byte(INT1_CTRL, INT1_STEP_DETECTOR_ENABLE);
 
 }
 
