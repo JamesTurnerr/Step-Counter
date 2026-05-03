@@ -9,7 +9,7 @@
 
 int16_t fir_filter(int16_t input, struct fir_filter_data *data)//moving average filter
 {
-	int32_t output = 0;//need a 32bit integer to sum N 16bit integers
+	int32_t output = 0;//need a 32bit integer to sum N (up to 65538) 16bit integers
 	data->circ_buffer[data->buffer_index] = input;
 	for(int i = 0; i < FIR_FILTER_N; i++)
 	{
