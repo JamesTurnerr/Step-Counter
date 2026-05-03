@@ -19,46 +19,74 @@
 static void float_conv(uint8_t, uint8_t);
 static uint32_t get_distance_meters_whole(void);
 
+static int16_t virtual_step_count = 0;
+static int16_t imu_step_count = 0;
 static int16_t step_count = 0;
 static char number_buffer[BUFFER_LENGTH];
 
-void increase_steps(int32_t count)
+void increase_virtual_steps(int32_t count)
 {
-	step_count += count;
+	virtual_step_count += count;
+	update_step_count();
 }
 
-void set_step_count(uint16_t count)
+void increase_imu_steps(int32_t count)
 {
-	step_count = count;
+	imu_step_count += count;
+	update_step_count();
+}
+
+void set_virtual_step_count(int16_t count)
+{
+	virtual_step_count = count;
+	update_step_count();
+}
+
+void set_imu_step_count(int16_t count)
+{
+	imu_step_count = count;
+	update_step_count();
 }
 
 void increase_test_mode_steps(int32_t count)
 {
 	uint16_t goal = get_goal_count();
 
-	if (step_count < goal - 10)
+	if (calculate_step_count() < goal - 10)
 	{
-		if (step_count + count > goal - 10)
+		if (calculate_step_count() + count > goal - 10)
 		{
-			step_count = goal - 10;
+			virtual_step_count = goal - 10 - imu_step_count;
 		} else {
-			step_count += count;
+			virtual_step_count += count;
 		}
+		update_step_count();
     }
 }
 
 void decrease_test_mode_steps(int32_t count)
 {
-	if (count <= step_count)
+	if (count <= calculate_step_count())
 	{
-		step_count -= count;
+		virtual_step_count -= count;
+		update_step_count();
 	}
 	else
 	{
-		step_count = 0;
+		virtual_step_count = 0-imu_step_count;
+		update_step_count();
 	}
 }
 
+int16_t calculate_step_count(void)
+{
+	return imu_step_count + virtual_step_count;
+}
+
+void update_step_count(void)
+{
+	step_count = imu_step_count + virtual_step_count;
+}
 // getters
 
 uint16_t get_step_count(void)

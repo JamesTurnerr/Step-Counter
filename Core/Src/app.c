@@ -37,7 +37,7 @@ void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
 		uint16_t step_count = read_step_count();
 		if (step_count != 0)
 		{
-			set_step_count(step_count);
+			set_imu_step_count(step_count);
 		}
 	}
 }
