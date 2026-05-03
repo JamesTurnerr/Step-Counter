@@ -6,6 +6,9 @@
  */
 
 #include "uart_output.h"
+#include "joystick.h"
+#include "usart.h"
+#include <stdbool.h>
 
 bool serial_debugging = true;
 

@@ -6,7 +6,7 @@
  */
 
 
-#include "read_acceleration.h"
+#include "read_imu.h"
 #include "imu_lsm6ds.h"
 
 #define X_RESTING_VALUE -475
@@ -56,7 +56,7 @@ int16_t read_acc_z(void)
 	return acc_z;
 }
 
-int16_t read_step_count(void)
+int16_t read_imu_step_count(void)
 {
 	uint8_t step_count_low = imu_lsm6ds_read_byte(STEP_COUNTER_L);
 	uint8_t step_count_high = imu_lsm6ds_read_byte(STEP_COUNTER_H);

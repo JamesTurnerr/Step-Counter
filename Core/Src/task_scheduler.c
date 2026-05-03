@@ -6,6 +6,7 @@
  */
 #include <stdint.h>
 #include <math.h>
+#include "read_imu.h"
 #include "accelerometer_filter.h"
 #include "task_blinky.h"
 #include "task_buttons.h"
@@ -13,7 +14,6 @@
 #include "task_display.h"
 #include "joystick.h"
 #include "menu.h"
-#include "read_acceleration.h"
 #include "test_mode.h"
 #include "uart_output.h"
 

@@ -4,14 +4,11 @@
  *  Created on: 13/03/2026
  *      Author: james
  */
+#include <stdio.h>
+#include <stdint.h>
 
 #ifndef INC_UART_OUTPUT_H_
 #define INC_UART_OUTPUT_H_
-
-#include <joystick.h>
-#include <stdio.h>
-#include "usart.h"
-#include <stdbool.h>
 
 int __io_putchar(int ch);
 void toggle_serial_debugging(void);
