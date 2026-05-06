@@ -74,7 +74,7 @@ void execute_task_buttons(uint32_t ticks)
 					break;
 				case 2:		//SW4
 					rgb_led_toggle(0);
-					increase_steps(7); // increase step count by 7 when SW4 is pressed
+					increase_virtual_steps(7); // increase step count by 7 when SW4 is pressed
 					break;
 				case 3:		//SW3
 					rgb_led_toggle(1);
