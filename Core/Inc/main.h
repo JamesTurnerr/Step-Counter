@@ -59,16 +59,16 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define SW1_Pin GPIO_PIN_11
 #define SW1_GPIO_Port GPIOC
-#define RGB_DS4_Pin GPIO_PIN_12
-#define RGB_DS4_GPIO_Port GPIOC
+#define LED_DS4_Pin GPIO_PIN_12
+#define LED_DS4_GPIO_Port GPIOC
 #define SW4_Pin GPIO_PIN_13
 #define SW4_GPIO_Port GPIOC
-#define RGB_DS1_Pin GPIO_PIN_3
-#define RGB_DS1_GPIO_Port GPIOF
+#define LED_DS1_Pin GPIO_PIN_3
+#define LED_DS1_GPIO_Port GPIOF
 #define SW2_Pin GPIO_PIN_1
 #define SW2_GPIO_Port GPIOC
-#define RGB_DS2_Pin GPIO_PIN_2
-#define RGB_DS2_GPIO_Port GPIOC
+#define LED_DS2_Pin GPIO_PIN_2
+#define LED_DS2_GPIO_Port GPIOC
 #define POT_Pin GPIO_PIN_1
 #define POT_GPIO_Port GPIOA
 #define LD1_Pin GPIO_PIN_5
@@ -78,6 +78,8 @@ void Error_Handler(void);
 #define IMU_INT1_Pin GPIO_PIN_10
 #define IMU_INT1_GPIO_Port GPIOB
 #define IMU_INT1_EXTI_IRQn EXTI4_15_IRQn
+#define LED_DS3_Pin GPIO_PIN_6
+#define LED_DS3_GPIO_Port GPIOC
 #define LD2_Pin GPIO_PIN_9
 #define LD2_GPIO_Port GPIOC
 #define HAPTIC_FEEDBACK_Pin GPIO_PIN_1

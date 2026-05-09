@@ -1,9 +1,11 @@
-/*
- * task_buttons.c
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 12/03/2026
- *      Author: james
+ *  BUTTON TASKS MODULE
+ *  last modified: 10/05
+ *
  */
+
 #include <alert.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -56,31 +58,22 @@ void execute_task_buttons(uint32_t ticks)
 		}
 		else if (button_state == PUSHED)
 		{
-			register_activity(ticks);
+			register_activity(ticks);   // register activity on all buttons
 
 			if (!get_setting_goal())
 			{
 				switch(i)
 				{
-				case 0:		//SW1
-					uint8_t duty_cycle = pwm_getDutyCycle(&htim2, TIM_CHANNEL_3);
-					duty_cycle = (duty_cycle + 10) % 110;
-					pwm_setDutyCycle(&htim2, TIM_CHANNEL_3, duty_cycle);
-					break;
-				case 1:		//SW2
-					rgb_led_toggle(3);
-					test_mode_button_pressed();
-					//toggle_serial_debugging();
-					break;
-				case 2:		//SW4
-					rgb_led_toggle(0);
-					increase_virtual_steps(7); // increase step count by 7 when SW4 is pressed
-					break;
-				case 3:		//SW3
-					rgb_led_toggle(1);
-					break;
-				default:
-					NULL;
+					case 1:		//SW2
+						test_mode_button_pressed();
+						break;
+
+					case 2:		//SW4
+						increase_virtual_steps(7); // increase step count by 7 when SW4 is pressed
+						break;
+
+					default:
+						NULL;
 
 				}
 			}
@@ -88,10 +81,5 @@ void execute_task_buttons(uint32_t ticks)
 	}
 
 }
-
-
-
-
-
 
 

@@ -10,6 +10,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "joystick.h"
+#include "steps.h"
+#include "alert.h"
 
 #define MAX_GOAL 15000
 #define QUANT_STEP 50                  // keep as nice number for even quantizing
@@ -18,7 +20,7 @@
 #define QUANT_LEVELS_COUNT (STEP_RANGE/QUANT_STEP)
 
 static uint16_t goal = 1000;  // default
-
+static bool goal_changed = false;
 
 uint16_t convert_pot_to_goal()
 {
@@ -47,7 +49,7 @@ uint16_t convert_pot_to_goal()
 void set_new_goal(void)
 {
 	goal = convert_pot_to_goal();
-	goal_change();   // call this to task_notification.
+	goal_changed = true;
 }
 
 
@@ -57,10 +59,26 @@ uint16_t get_goal_count(void)
 {
 	return goal;
 }
+
 bool get_goal_complete(void)
 {
-	return get_step_count() >= goal;
+	return (get_step_count() >= goal);
 }
 
+uint8_t get_goal_percentage(void)
+{
 
+	uint32_t percentage = (get_step_count() * 100) / goal;
+	if (percentage > 100)
+    {
+	    percentage = 100;
+    }
+	return (uint8_t)percentage;
+}
+bool has_goal_changed(void)       // so clear status, and a
+{
+	bool saved = goal_changed;
+	goal_changed = false;
+	return (saved);
+}
 

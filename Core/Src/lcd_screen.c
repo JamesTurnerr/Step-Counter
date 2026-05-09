@@ -1,8 +1,9 @@
-/*
- * lcd_screen.c
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 16/04/2026
- *      Author: markw
+ *  LCD SCREEN MODULE
+ *  last modified: 10/05
+ *
  */
 
 
@@ -82,15 +83,7 @@ void display_current_steps(void)
 		snprintf(buffer, sizeof(buffer), "Goal Completion:");
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		ssd1306_SetCursor(0, 12);
-
-		uint32_t percentage = get_step_count()*100;
-		percentage /= get_goal_count();
-		if (percentage > 100)
-		{
-			percentage = 100;
-		}
-
-		snprintf(buffer, sizeof(buffer), "%u%%", (uint16_t)percentage);
+		snprintf(buffer, sizeof(buffer), "%u%%", get_goal_percentage());
 		ssd1306_WriteString(buffer, Font_7x10, White);
 		print_tokens();
 	}

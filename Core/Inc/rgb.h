@@ -10,13 +10,21 @@
 
 typedef enum
 {
-	RGB_LEFT,
-	RGB_RIGHT,
-	RGB_UP,
+
+	RGB_RIGHT = 0,
 	RGB_DOWN,
+	RGB_LEFT,
+	RGB_UP,
 	RGB_NUM_LEDS
+
 } rgb_led_t;
 
+typedef enum
+{
+	RGB_FLASHING,
+	RGB_ON,
+	RGB_OFF
+} led_state_t;
 
 typedef enum
 {

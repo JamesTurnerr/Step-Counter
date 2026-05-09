@@ -39,6 +39,7 @@ static void update_buzzer(uint32_t);
 
 void alert_handler(uint32_t ticks)
 {
+
 	if (alert)
 	{
 		if (ticks < (last_activity + TIMEOUT))
@@ -50,8 +51,13 @@ void alert_handler(uint32_t ticks)
 	if (!alert)
 	{
 	    buzzer_state = REST;
+
 	    if (get_goal_complete())
 	    {
+	    	if (has_goal_changed())
+	    	{
+	    		is_old_goal = false;
+	    	}
 	    	if (!is_old_goal)
 	    	{
 			    alert = true;
@@ -73,10 +79,7 @@ void register_activity(uint32_t ticks)    // called on any user activity
 {
 	last_activity = ticks;
 }
-void goal_change(void)  // called upon goal change
-{
-	is_old_goal = false;
-}
+
 bool get_alert(void)  // getter for the alert state, used by lcd_screen
 {
 	return alert;

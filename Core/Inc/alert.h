@@ -16,13 +16,10 @@
 
 typedef enum
 {
-
 	OFF = 0,
 	ON,
     REST
-
 } buzzerState_t;
-
 
 void alert_handler(uint32_t);
 void register_activity(uint32_t);

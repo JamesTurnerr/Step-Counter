@@ -2,11 +2,10 @@
  *  James, Mark
  *
  *  MENU MODULE
- *  last modified: 09/05
+ *  last modified: 10/05
  *
  */
-
-#include <alert.h>
+#include <stdint.h>
 #include <stdbool.h>
 
 #include "joystick.h"
@@ -14,6 +13,7 @@
 #include "test_mode.h"
 #include "steps.h"
 #include "goal.h"
+#include "alert.h"
 
 //how far in % the joystick needs to be moved to go to the next menu screen
 #define JOYSTICK_THRESHOLD 70
@@ -60,14 +60,17 @@ void menu_update(uint32_t ticks)
 
 	// for joystick up/down
 
-
 	if (is_in_test_mode()) {
-		if (get_joystick_y_direction_enum() == JOYSTICK_UP) {
-			increase_steps_by_joystick();
-		}
-		else if (get_joystick_y_direction_enum() == JOYSTICK_DOWN)
+		joystick_direction joy_y = get_joystick_y_direction_enum();
+		if (joy_y != JOYSTICK_REST)
 		{
-			decrease_steps_by_joystick();
+			register_activity(ticks);
+
+			if (joy_y == JOYSTICK_UP) {
+				increase_steps_by_joystick();
+			} else {
+				decrease_steps_by_joystick();
+			}
 		}
 	}
 	else if (joystickCentered == 1 && calculate_joystick_y_percent() >= JOYSTICK_THRESHOLD)
