@@ -6,7 +6,7 @@
  *
  */
 
-#include <alert.h>
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -17,14 +17,17 @@
 #include "menu.h"
 #include "rgb.h"
 #include "pwm.h"
+#include "alert.h"
 
 #define JOYSTICK_PRESS_TICKS 1000
 
 void execute_task_buttons(uint32_t ticks)
 {
+	static bool evaluated = true;
 	static uint32_t check_time;
 	buttonState_t button_state;
 	buttons_update();
+
 
 	for (int i = 0; i < NUM_BUTTONS; i++)
 	{
@@ -36,25 +39,30 @@ void execute_task_buttons(uint32_t ticks)
 			switch (button_state)
 			{
 					case PUSHED:
+						evaluated = false;
 						register_activity(ticks);
 						check_time = ticks + JOYSTICK_PRESS_TICKS; // timestamp for 1 second later
 						break;
 
 					case RELEASED:
 
-						if (ticks > check_time) // check duration
-						{
-							new_set_goal_pushed();
-						}
-						else
+						if (!evaluated) // check duration
 						{
 							revert_set_goal_pushed();
 						}
-						break;
+						evaluated = true;
 
 					default:
 						NULL;
 			}
+
+			if ((ticks > check_time) && (!evaluated))  // check duration
+			{
+				new_set_goal_pushed();
+				evaluated = true;
+			}
+
+
 		}
 		else if (button_state == PUSHED)
 		{
