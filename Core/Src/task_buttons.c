@@ -4,6 +4,7 @@
  *  Created on: 12/03/2026
  *      Author: james
  */
+#include <alert.h>
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -13,7 +14,6 @@
 #include "buttons.h"
 #include "menu.h"
 #include "rgb.h"
-#include "task_buzzer.h"
 #include "pwm.h"
 
 #define JOYSTICK_PRESS_TICKS 1000

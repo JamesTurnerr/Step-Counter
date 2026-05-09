@@ -1,11 +1,11 @@
-/*
- * goal.c
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 16/04/2026
- *      Author: markw
+ *  GOAL MODULE
+ *  last modified: 09/05
  *
- *      for reading the potentiometer!!
  */
+
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -20,19 +20,11 @@
 static uint16_t goal = 1000;  // default
 
 
-
-
-uint16_t get_goal_count(void)
-{
-	return goal;
-}
-
-
 uint16_t convert_pot_to_goal()
 {
 	uint16_t pot_reading = get_pot();
 
-	//edge case is unlikely, but uncertain
+	//edge case
 	if (pot_reading < 86) {
 		pot_reading = 86;
 	}
@@ -55,8 +47,20 @@ uint16_t convert_pot_to_goal()
 void set_new_goal(void)
 {
 	goal = convert_pot_to_goal();
+	goal_change();   // call this to task_notification.
 }
 
+
+// Getters
+
+uint16_t get_goal_count(void)
+{
+	return goal;
+}
+bool get_goal_complete(void)
+{
+	return get_step_count() >= goal;
+}
 
 
 

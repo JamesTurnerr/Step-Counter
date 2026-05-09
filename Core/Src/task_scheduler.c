@@ -4,19 +4,19 @@
  *  Created on: 3/05/2026
  *      Author: james
  */
+
 #include <stdint.h>
 #include <math.h>
 #include "read_imu.h"
 #include "accelerometer_filter.h"
 #include "task_blinky.h"
 #include "task_buttons.h"
-#include "task_buzzer.h"
 #include "task_display.h"
 #include "joystick.h"
 #include "menu.h"
 #include "test_mode.h"
 #include "uart_output.h"
-
+#include "alert.h"
 
 #define TICK_FREQUENCY_HZ 1000
 
@@ -98,7 +98,7 @@ void task_scheduler_update()
 
 	if (ticks > taskBuzzerNextRun)
 	{
-		buzzer_updates(ticks);
+		alert_handler(ticks);
 		taskBuzzerNextRun += TASK_BUZZER_PERIOD_TICKS;
 	}
 
