@@ -1,8 +1,9 @@
-/*
- * task_joystick.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 12/03/2026
- *      Author: james
+ *  JOYSTICK MODULE HEAD
+ *  last modified: 10/05
+ *
  */
 
 #ifndef INC_JOYSTICK_H_

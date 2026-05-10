@@ -1,9 +1,12 @@
-/*
- * uart_output.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 13/03/2026
- *      Author: james
+ *  UART SERIAL DEBUG MODULE
+ *  last modified: 10/05
+ *
  */
+
+
 #include <stdio.h>
 #include <stdint.h>
 
@@ -14,6 +17,6 @@ int __io_putchar(int ch);
 void toggle_serial_debugging(void);
 void send_serial_debug_message(void);
 void usart_output_int16(int16_t value);
-void usart_output_uint16(uint16_t value);
+
 
 #endif /* INC_UART_OUTPUT_H_ */

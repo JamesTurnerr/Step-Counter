@@ -52,16 +52,13 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, RGB_DS4_Pin|RGB_DS2_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOC, LED_DS4_Pin|LED_DS2_Pin|LD2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(RGB_DS1_GPIO_Port, RGB_DS1_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(LED_DS1_GPIO_Port, LED_DS1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, HAPTIC_FEEDBACK_Pin|RGB_GREEN_Pin|RGB_RED_Pin|RGB_BLUE_Pin, GPIO_PIN_RESET);
@@ -72,8 +69,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : RGB_DS4_Pin RGB_DS2_Pin LD2_Pin */
-  GPIO_InitStruct.Pin = RGB_DS4_Pin|RGB_DS2_Pin|LD2_Pin;
+  /*Configure GPIO pins : LED_DS4_Pin LED_DS2_Pin LD2_Pin */
+  GPIO_InitStruct.Pin = LED_DS4_Pin|LED_DS2_Pin|LD2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -85,12 +82,12 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(SW4_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : RGB_DS1_Pin */
-  GPIO_InitStruct.Pin = RGB_DS1_Pin;
+  /*Configure GPIO pin : LED_DS1_Pin */
+  GPIO_InitStruct.Pin = LED_DS1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(RGB_DS1_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(LED_DS1_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : LD1_Pin */
   GPIO_InitStruct.Pin = LD1_Pin;

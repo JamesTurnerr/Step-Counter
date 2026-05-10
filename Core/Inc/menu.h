@@ -1,8 +1,9 @@
-/*
- * menu.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 25/03/2026
- *      Author: james
+ *  MENU MODULE HEAD
+ *  last modified: 09/05
+ *
  */
 
 #ifndef INC_MENU_H_
@@ -11,30 +12,35 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+
+// Types
+
 typedef enum {
 	CURRENT_STEPS = 0,
 	GOAL_PROGRESS,
 	DISTANCE_TRAVELLED,
 	SET_GOAL_STATE
-} menu_display_type;
+} menuState_t;
 
 typedef enum {
 	NUMBER_STEPS = 0,
 	PERCENT_STEPS
-} current_steps_state;
+} stepsState_t;
 
 typedef enum {
 	DISTANCE_KILOMETERS = 0,
 	DISTANCE_YARDS
-} distance_travelled_state;
+} distanceState_t;
 
-// getters
-current_steps_state get_current_steps_state_state(void);
-current_steps_state get_distance_travelled_state_state(void);
-menu_display_type get_current_menu(void);
+
+// Getters Functions
+stepsState_t get_current_steps_state(void);
+distanceState_t get_distance_travelled_state(void);
+menuState_t get_current_menu(void);
 bool get_setting_goal(void);
 
 void menu_update(uint32_t);
+void alert_menu_set(void);
 void new_set_goal_pushed(void);
 void revert_set_goal_pushed(void);
 

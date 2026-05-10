@@ -1,14 +1,18 @@
-/*
- * uart_output.c
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 13/03/2026
- *      Author: james
+ *  UART OUTPUT MODULE
+ *  last modified: 10/05
+ *
  */
 
 #include "uart_output.h"
 #include "joystick.h"
 #include "usart.h"
+
 #include <stdbool.h>
+
+
 
 bool serial_debugging = true;
 
@@ -43,10 +47,4 @@ void usart_output_int16(int16_t value)
 	printf(buffer);
 }
 
-void usart_output_uint16(uint16_t value)
-{
-	char buffer[30];
-	snprintf(buffer, sizeof(buffer), "%d\r\n", value);
-	printf(buffer);
-}
 

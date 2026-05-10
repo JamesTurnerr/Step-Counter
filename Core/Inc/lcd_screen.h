@@ -1,9 +1,11 @@
-/*
- * lcd_screen.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 16/04/2026
- *      Author: markw
+ *  LCD DISPLAY MODULE HEAD
+ *  last modified: 10/05
+ *
  */
+
 
 #ifndef INC_LCD_SCREEN_H_
 #define INC_LCD_SCREEN_H_

@@ -28,7 +28,21 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "app.h"
+
+
+// for initializing
+#include "read_imu.h"
+#include "pwm.h"
+#include "menu.h"
+#include "lcd_screen.h"
+#include "buttons.h"
+#include "gpio.h"
+#include "steps.h"
+#include "rgb.h"
+#include "task_scheduler.h"
+
+
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -104,8 +118,18 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  app_main();
-  //while (1)
+
+  	HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_3);
+  	rgb_colour_on(RGB_GREEN);
+  	buttons_init();
+  	display_init();
+  	enable_accelerometer();
+
+  	while(1)
+  	{
+  		task_scheduler_update();
+  	}
+
   //{
 
     /* USER CODE END WHILE */

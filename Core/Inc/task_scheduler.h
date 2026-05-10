@@ -1,14 +1,14 @@
-/*
- * task_scheduler.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 3/05/2026
- *      Author: james
+ *  TASK SCHEDULING MODULE HEAD
+ *  last modified: 10/05
+ *
  */
 
 #ifndef SRC_TASK_SCHEDULER_H_
 #define SRC_TASK_SCHEDULER_H_
 
-void task_scheduler_init(void);
 void task_scheduler_update(void);
 
 #endif /* SRC_TASK_SCHEDULER_H_ */

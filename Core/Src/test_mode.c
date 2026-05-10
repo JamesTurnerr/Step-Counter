@@ -1,15 +1,19 @@
-/*
- * test_mode.c
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 1/04/2026
- *      Author: james
+ *  TEST MODE MODULE
+ *  last modified: 09/05
+ *
  */
+
+
+#include <stdbool.h>
 
 #include "test_mode.h"
 #include "task_buttons.h"
 
 #define TEST_MODE_BUTTON_TIMEOUT 10
-static uint16_t test_mode_active = 0;//0 if not in test mode, 1 if in test mode
+static bool test_mode_active = 0;//0 if not in test mode, 1 if in test mode
 uint32_t test_mode_button_timer = 0;//Current time since test mode button (SW2) has been pressed
 uint32_t test_mode_button_pressed_once = 0;
 
@@ -27,7 +31,7 @@ void check_test_mode_double_tap(void)
 	}
 }
 
-uint16_t is_in_test_mode(void)
+bool is_in_test_mode(void)
 {
 	return test_mode_active;
 }
@@ -50,12 +54,12 @@ void toggle_test_mode(void)
 {
 	//add a check to make sure not in setGoalSate eg.
 	// if (setGoalSate != 1) {
-	if (test_mode_active == 0)
+	if (!test_mode_active)
 	{
-		test_mode_active = 1;
+		test_mode_active = true;
 	}
 	else
 	{
-		test_mode_active = 0;
+		test_mode_active = false;
 	}
 }
