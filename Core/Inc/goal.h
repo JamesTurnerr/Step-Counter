@@ -1,8 +1,9 @@
-/*
- * goal.h
+/*  Group 50
+ *  James, Mark
  *
- *  Created on: 16/04/2026
- *      Author: markw
+ *  GOAL MODULE HEAD
+ *  last modified: 10/05
+ *
  */
 
 #ifndef INC_GOAL_H_

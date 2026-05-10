@@ -2,57 +2,44 @@
  *  James, Mark
  *
  *  STEP MODULE
- *  last modified: 09/05
+ *  last modified: 10/05
  *
  */
-
 
 #include <stdint.h>
 #include <stdio.h>
 #include <stdbool.h>
 
+#include "gpio.h"
 #include "steps.h"
 #include "goal.h"
+#include "read_imu.h"
+
 
 #define MAX_DIGITS 6
 #define BUFFER_LENGTH (MAX_DIGITS + 2)
 
-
 // Forward Declarations
 static void to_float(uint8_t, uint8_t);
+static void update_step_count(void);
+static int16_t calculate_step_count(void);
 static uint32_t get_distance_meters_whole(void);
 
-static int16_t virtual_step_count = 0;
-static int16_t imu_step_count = 0;
-static int16_t step_count = 0;
+static int32_t virtual_step_count = 0;    // make 32 bit since we need swing in the negative direction
+static uint16_t imu_step_count = 0;
+static uint16_t step_count = 0;
 static char number_buffer[BUFFER_LENGTH];
 
 
-void increase_virtual_steps(int32_t count)
+// Interactive Functions
+
+void increase_virtual_steps(uint16_t count)
 {
 	virtual_step_count += count;
 	update_step_count();
 }
 
-void increase_imu_steps(int32_t count)
-{
-	imu_step_count += count;
-	update_step_count();
-}
-
-void set_virtual_step_count(int16_t count)
-{
-	virtual_step_count = count;
-	update_step_count();
-}
-
-void set_imu_step_count(int16_t count)
-{
-	imu_step_count = count;
-	update_step_count();
-}
-
-void increase_test_mode_steps(int32_t count)
+void increase_test_mode_steps(uint16_t count)
 {
 	uint16_t goal = get_goal_count();
 
@@ -68,37 +55,27 @@ void increase_test_mode_steps(int32_t count)
     }
 }
 
-void decrease_test_mode_steps(int32_t count)
+void decrease_test_mode_steps(uint16_t count)
 {
 	if (count <= calculate_step_count())
 	{
 		virtual_step_count -= count;
 		update_step_count();
-	}
-	else
-	{
-		virtual_step_count = 0-imu_step_count;
+
+	} else {
+		virtual_step_count = 0 - imu_step_count;
 		update_step_count();
 	}
-}
-
-int16_t calculate_step_count(void)
-{
-	return imu_step_count + virtual_step_count;
-}
-
-void update_step_count(void)
-{
-	step_count = imu_step_count + virtual_step_count;
 }
 
 
 // Getter Functions
 
-uint16_t get_step_count(void)
+uint16_t get_step_count(void)     // total steps cannot be negative
 {
 	return step_count;
 }
+
 char* get_distance_km(uint8_t digits) // max DIGITS is 6.
 {
     uint32_t whole_value = get_distance_meters_whole(); // km is +3 dp, so +4 considering meter conv. (+4 ALWAYS)
@@ -107,6 +84,7 @@ char* get_distance_km(uint8_t digits) // max DIGITS is 6.
     to_float(len, digits);
     return number_buffer;
 }
+
 char* get_distance_yards(uint8_t digits) // max digits is 6
 {
 	uint32_t whole_value  = ((1000 * get_distance_meters_whole()) / 914) * 1000;  // +4 ASWELL.
@@ -117,7 +95,7 @@ char* get_distance_yards(uint8_t digits) // max digits is 6
 }
 
 
-// Internal
+// Internal Functions
 
 static uint32_t get_distance_meters_whole(void)
 {
@@ -163,17 +141,7 @@ static void to_float(uint8_t len, uint8_t digits)
 		boundary_idx = digits + 1;
 
     } else {
-    	boundary_idx = dp_idx;   // DONT restrict to digits + 1, like above
-
-    	// to remove extra sig-figs if present AKA make them zero - 8859 -> 8850 etc
-
-    	//uint8_t difference = end_idx - start_idx - 1;
-    	//while (difference > 0)
-		//{
-    	//	i = boundary_idx - difference;
-    	//	number_buffer[i] = '0';
-    	//	difference--;
-		//}
+    	boundary_idx = dp_idx;
     }
 
 	// 0's get cleaned off, so the boundary and beyond
@@ -212,6 +180,30 @@ static void to_float(uint8_t len, uint8_t digits)
 			i--;
 		}
 	number_buffer[BUFFER_LENGTH - 1] = '\0';   // could get shifted out, so ensure replacement
+}
+
+static void update_step_count(void)
+{
+	step_count = imu_step_count + virtual_step_count;
+}
+
+static int16_t calculate_step_count(void)
+{
+	return imu_step_count + virtual_step_count;
+}
+
+// Step Detection IMU Callback
+void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
+{
+	if (GPIO_Pin & GPIO_PIN_10)
+	{
+		uint16_t step_count = read_imu_step_count();
+		if (step_count != 0)
+		{
+			imu_step_count = step_count;
+			update_step_count();
+		}
+	}
 }
 
 

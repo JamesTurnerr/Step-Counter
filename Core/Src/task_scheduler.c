@@ -6,12 +6,10 @@
  *
  */
 
-
 #include <stdint.h>
 #include <math.h>
 
 #include "read_imu.h"
-#include "accelerometer_filter.h"
 #include "task_buttons.h"
 #include "task_display.h"
 #include "progress_ring.h"
@@ -21,6 +19,8 @@
 #include "uart_output.h"
 #include "alert.h"
 #include "progress_ring.h"
+#include "read_imu.h"
+
 
 #define TICK_FREQUENCY_HZ 1000
 
@@ -54,12 +54,6 @@ static uint32_t accelerometerNextRun = 0;
 static uint32_t taskProgressRingNextRun = 0;
 
 
-struct fir_filter_data fir_filter_data_x = {{0}, 0};
-struct fir_filter_data fir_filter_data_y = {{0}, 0};
-struct fir_filter_data fir_filter_data_z = {{0}, 0};
-
-
-
 void task_scheduler_update()
 {
 	uint32_t ticks = HAL_GetTick();
@@ -90,10 +84,8 @@ void task_scheduler_update()
 
 	if (ticks > accelerometerNextRun)
 	{
-		int16_t acc_x = fir_filter(read_acc_x(), &fir_filter_data_x);
-		int16_t acc_y = fir_filter(read_acc_y(), &fir_filter_data_y);
-		int16_t acc_z = fir_filter(read_acc_z(), &fir_filter_data_z);
-		usart_output_int16((int16_t)sqrt(acc_x * acc_x + acc_y * acc_y + acc_z * acc_z));
+		update_filters();
+		read_net_acc();    // no return claimed
 		accelerometerNextRun += ACCELEROMETER_PERIOD_TICKS;
 	}
 	if (ticks > taskProgressRingNextRun)
@@ -111,14 +103,3 @@ void task_scheduler_update()
 }
 
 
-void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
-{
-	if (GPIO_Pin & GPIO_PIN_10)
-	{
-		uint16_t step_count = read_imu_step_count();
-		if (step_count != 0)
-		{
-			set_imu_step_count(step_count);
-		}
-	}
-}
