@@ -26,7 +26,7 @@
 
 int16_t fir_filter_read(fir_filter_t* filter)//moving average filter
 {
-	uint32_t output = 0;   //need a 32bit integer to sum N (up to 65538) 16 bit integers
+	int32_t output = 0;   //need a 32bit integer to sum N (up to 65538) 16 bit integers
 
 	for(int i = 0; i < filter->M; i++)
 	{
@@ -35,7 +35,7 @@ int16_t fir_filter_read(fir_filter_t* filter)//moving average filter
 	}
 
 	output /= filter->M;
-	return (uint16_t)output;  // cast for the output
+	return (int16_t)output;  // cast for the output
 }
 
 void fir_filter_write(fir_filter_t* filter, int16_t input)
