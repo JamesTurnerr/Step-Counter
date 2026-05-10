@@ -60,12 +60,11 @@ void decrease_test_mode_steps(uint16_t count)
 	if (count <= calculate_step_count())
 	{
 		virtual_step_count -= count;
-		update_step_count();
 
 	} else {
 		virtual_step_count = 0 - imu_step_count;
-		update_step_count();
 	}
+	update_step_count();
 }
 
 
@@ -198,11 +197,8 @@ void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_Pin)
 	if (GPIO_Pin & GPIO_PIN_10)
 	{
 		uint16_t step_count = read_imu_step_count();
-		if (step_count != 0)
-		{
-			imu_step_count = step_count;
-			update_step_count();
-		}
+		imu_step_count = step_count;
+		update_step_count();
 	}
 }
 
