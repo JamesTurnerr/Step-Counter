@@ -1,10 +1,51 @@
-## STM32 Step Counter
-This is a step counter project designed for STM32 NUCLEO64 board (MB2046) with an attached in-house designed daughterboard, made for [ENCE361 Embedded Systems 1](https://courseinfo.canterbury.ac.nz/GetCourseDetails.aspx?course=ENCE361&occurrence=26S1(C)&year=2026) at the University of Canterbury.
+# STM32 Step Counter
 
-<img width="965" height="724" alt="IMG_3935" src="https://github.com/user-attachments/assets/60b1c5bb-3047-4c23-b907-52f8d31724f4" />
+A wearable-style step counter built on an **STM32 NUCLEO-64 (MB2046)** board featuring the **STM32C071RBT6** microcontroller, with a custom in-house daughterboard, developed for [ENCE361 Embedded Systems 1](https://courseinfo.canterbury.ac.nz/GetCourseDetails.aspx?course=ENCE361&occurrence=26S1(C)&year=2026) at the University of Canterbury.
 
----
+<img width="965" height="724" alt="STM32 step counter running on the NUCLEO-64 board with daughterboard" src="https://github.com/user-attachments/assets/60b1c5bb-3047-4c23-b907-52f8d31724f4" />
 
-The project makes use of an OLED screen, joystick, inertial measurement unit, piezoelectric buzzer, potentiometer, LEDs and buttons to give the user visual and audible feedback on their progress towards their set step count goal. The step counter gives the user a visual representation of their progress towards their step goal.\
-The user can switch through different states on the UI to show their progress as a distance in yards/meters, or as a percentage/fraction of the goal, the user may also switch to a GUI state where they can change their set goal by increments of 50 steps using a potentiometer.\
-When the step goal is reached, the user will be notified visually on the UI and audibly through the piezoelectric buzzer.
+## Overview
+
+The device counts steps using an inertial measurement unit and gives the user visual and audible feedback on their progress towards a configurable step goal. A joystick-driven UI on the OLED display lets the user switch between different views of their progress, and a potentiometer is used to adjust the goal.
+
+## Features
+
+- **Step detection** using the onboard IMU
+- **Multiple progress views**, cycled with the joystick:
+  - Total step count
+  - Distance travelled, in metres or yards
+  - Progress as a percentage or fraction of the goal
+- **Adjustable step goal** – a dedicated settings view lets the user set their goal in increments of 50 steps using the potentiometer
+- **Goal notification** – when the goal is reached, the user is alerted on the display and through the piezo buzzer
+- **LED and button feedback** for status and input
+
+## Hardware
+
+| Component | Purpose |
+|---|---|
+| STM32 NUCLEO-64 (MB2046) with STM32C071RBT6 | Main microcontroller board |
+| Custom daughterboard | Houses the peripherals below |
+| Inertial measurement unit (IMU) | Detects steps from acceleration data |
+| OLED display | Shows the UI and progress |
+| Joystick | Navigates between UI states |
+| Potentiometer | Sets the step goal |
+| Piezoelectric buzzer | Audible goal notification |
+| LEDs & buttons | Status indication and user input |
+
+## Getting Started
+
+**Requirements:** [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) 2.0.0
+
+1. Clone the repository
+2. In STM32CubeIDE, choose **File → Import → Existing Projects into Workspace** and select the cloned folder
+3. Connect the NUCLEO-64 board (with the daughterboard attached) over USB
+4. Build the project and click **Run** to flash it to the board
+
+## Authors
+
+- James
+- Mark Watkins
+
+## Acknowledgements
+
+Developed as part of ENCE361 Embedded Systems 1, University of Canterbury.
